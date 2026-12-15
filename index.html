@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Подушка — городское кафе</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="bonus.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="На главную">подушка <span>городское кафе</span></a>
+      <button class="contact" data-route="contact" aria-label="Мы на связи">◌ <span>Мы на связи</span></button>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <a href="#home" data-nav="home">⌂<span>Витрина</span></a>
+      <a href="#profile" data-nav="profile">♙<span>Профиль</span></a>
+      <a href="#menu" data-nav="menu">☷<span>Меню</span></a>
+      <a href="#cart" data-nav="cart">▱<span>Корзина</span><b id="cart-count" hidden></b></a>
+      <a href="#restaurants" data-nav="restaurants">▣<span>Рестораны</span></a>
+    </nav>
+  </div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
