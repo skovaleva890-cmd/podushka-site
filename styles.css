@@ -137,7 +137,7 @@ a { color: inherit; }
 .cart-list .cart-modifiers { color: #5e514a; }
 .cart-list li button { border: 0; background: none; font-size: 24px; color: #888; cursor: pointer; }
 .cart-total { display: flex; justify-content: space-between; padding: 18px 0 8px; font-size: 18px; }
-.order-form,.profile-card,.restaurant,.contact-panel { margin-top: 24px; padding: 22px; border-radius: 16px; background: #f7f7f7; }
+.order-form,.profile-card,.contact-panel { margin-top: 24px; padding: 22px; border-radius: 16px; background: #f7f7f7; }
 .order-form h2 { margin: 0 0 18px; text-transform: uppercase; }
 .modes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 15px; }
 .modes button { min-width: 0; min-height: 56px; padding: 8px 4px; border: 1px solid var(--line); background: #fff; border-radius: 10px; cursor: pointer; line-height: 1.2; }
@@ -148,7 +148,7 @@ a { color: inherit; }
 .order-form input,.order-form textarea { display: block; width: 100%; margin-top: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; }
 .order-form textarea { resize: vertical; }
 .form-note { font-size: 12px; color: #777; line-height: 1.5; margin: 15px 0 0; }
-.profile-card h2,.restaurant h2 { margin-top: 0; font-size: 24px; }
+.profile-card h2 { margin-top: 0; font-size: 24px; }
 .profile-card p { color: #666; margin-bottom: 20px; }
 .profile-list { margin-top: 20px; }
 .profile-section { max-width: 720px; margin: 34px auto 0; }
@@ -165,23 +165,51 @@ a { color: inherit; }
 .profile-empty p { color: #666; }
 .profile-empty .submit { margin-top: 20px; }
 .restaurant-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; max-width: 1120px; margin: 0 auto; }
-.restaurant { min-width: 0; margin: 0; padding: 14px; border: 1px solid #eee; box-shadow: 0 8px 24px #00000008; }
-.restaurant-banner { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 170px; overflow: hidden; margin-bottom: 18px; padding: 20px; border-radius: 12px; color: #fff; background-color: #555; }
-.restaurant-banner::before,.restaurant-banner::after { position: absolute; content: ""; border: 1px solid #ffffff50; border-radius: 50%; pointer-events: none; }
-.restaurant-banner::before { width: 230px; height: 230px; top: -110px; right: -25px; }
-.restaurant-banner::after { width: 145px; height: 145px; top: -70px; right: 25px; }
-.restaurant-banner span,.restaurant-banner small { position: relative; z-index: 1; }
-.restaurant-banner span { font-size: 32px; font-weight: 800; letter-spacing: .03em; }
-.restaurant-banner small { margin-top: 3px; font-size: 13px; }
-.restaurant-banner.podushka { background: linear-gradient(130deg,#f36a35,#d9431b); }
-.restaurant-banner.dziro { background: linear-gradient(130deg,#403f3c,#171716); }
-.restaurant-banner.guide { background: linear-gradient(130deg,#867457,#4c473c); }
-.restaurant h2 { margin: 0 0 8px; }
-.restaurant-address,.restaurant-hours { margin: 8px 0; color: #555; }
-.restaurant-phone { display: inline-block; margin: 4px 0; color: var(--ink); font-size: 19px; font-weight: 700; text-decoration: none; }
-.restaurant-phone:hover,.restaurant-map { color: var(--accent); }
-.restaurant-map { display: block; width: fit-content; margin-top: 8px; text-decoration: none; }
-.restaurant .buttons { margin-top: 18px; }
+.restaurant {
+  --card-inset: 5%;
+  --label-color: #121212;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: #141414;
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px #1414140d, 0 2px 4px #14141405;
+}
+.restaurant.dziro { --accent: #69673e; --soft: #eeeee3; }
+.restaurant.guide { --accent: #161616; --soft: #eee; --label-color: #ba151d; }
+.restaurant-banner { position: relative; }
+.restaurant-banner h2 { margin: 0; }
+.restaurant-banner img { display: block; width: 100%; height: auto; }
+.restaurant-floor, .restaurant-details dt {
+  color: var(--label-color);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.15;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.restaurant-floor {
+  position: absolute;
+  right: var(--card-inset);
+  top: 0;
+  height: 31.765%; /* Белая часть обложки занимает 108 из 340 единиц SVG. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: right;
+}
+.restaurant-floor strong { color: #111; font-size: 23px; line-height: 1.05; font-weight: 500; }
+.restaurant-details { margin: 0; padding: 16px var(--card-inset); }
+.restaurant-details dd { margin: 4px 0 0; line-height: 1.35; text-wrap: pretty; }
+.restaurant-details dt:not(:first-child) { margin-top: 15px; }
+.restaurant-hours { white-space: pre-line; }
+.restaurant-phone { font-size: 18px; text-decoration: none; }
+.restaurant-phone:hover, .restaurant-map:hover { text-decoration: underline; }
+.restaurant-map { width: fit-content; margin: auto var(--card-inset) 0; color: var(--accent); text-decoration: none; }
+.restaurant .buttons { margin: 16px var(--card-inset) 18px; grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr); }
 .restaurant .buttons .submit { min-width: 0; padding: 12px 8px; font-size: 14px; }
 .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
 .contact-panel { max-width: 560px; margin: 40px auto; text-align: center; }

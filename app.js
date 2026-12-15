@@ -290,11 +290,34 @@ function renderFavorites() {
 }
 function renderRestaurants() {
   const places = [
-    { name: 'Подушка', kind: 'Городское кафе', address: 'Иркутск, ул. Депутатская, 74Б, 2 этаж', phone: '+7 (3952) 611-200', phoneLink: '+73952611200', hours: 'Ежедневно · 09:00–23:00', website: 'https://pdshka.ru/', siteLabel: 'Сайт кафе', booking: 'https://418328.restoplace.ws/', banner: 'podushka' },
-    { name: 'Dziro', kind: 'Ресторан и кальянная', address: 'Иркутск, ул. Свердлова, 36, 2 этаж', phone: '+7 (901) 665-55-92', phoneLink: '+79016655592', hours: 'Ежедневно · 12:00–00:00; по выходным — до 02:00', website: 'https://mydziro.ru/', siteLabel: 'Сайт Dziro', booking: 'https://dziro.restoplace.ws/', banner: 'dziro' },
-    { name: 'Гайд', kind: 'Кальянная и чайная культура', address: 'Иркутск, ул. Депутатская, 74Б, 1 этаж', phone: '+7 (3952) 48-82-28', phoneLink: '+73952488228', hours: 'Ежедневно · 10:00–02:00', website: 'https://guidelab.ru/irk', siteLabel: 'Сайт «Гайда»', booking: 'https://www.restoplace.ws/?address=6e5dca274468cba0d7d0&iframe=1&source=guidelab.ru', banner: 'guide' },
+    { name: 'Подушка', address: 'Иркутск, ул. Депутатская, 74Б', floor: 2, phone: '+7 (3952) 611-200', phoneLink: '+73952611200', hours: 'Ежедневно · 09:00–23:00', website: 'https://pdshka.ru/', siteLabel: 'Сайт кафе', booking: 'https://418328.restoplace.ws/', banner: 'podushka' },
+    { name: 'Dziro', address: 'Иркутск, ул. Свердлова, 36', floor: 2, phone: '+7 (901) 665-55-92', phoneLink: '+79016655592', hours: 'Ежедневно · 12:00–00:00\nПо выходным — до 02:00', website: 'https://mydziro.ru/', siteLabel: 'Сайт Dziro', booking: 'https://dziro.restoplace.ws/', banner: 'dziro' },
+    { name: 'Гайд', address: 'Иркутск, ул. Депутатская, 74Б', floor: 1, phone: '+7 (3952) 48-82-28', phoneLink: '+73952488228', hours: 'Ежедневно · 10:00–02:00', website: 'https://guidelab.ru/irk', siteLabel: 'Сайт «Гайда»', booking: 'https://www.restoplace.ws/?address=6e5dca274468cba0d7d0&iframe=1&source=guidelab.ru', banner: 'guide' },
   ];
-  view.innerHTML = `<h1 class="page-title">Рестораны</h1><div class="restaurant-grid">${places.map((place) => `<article class="restaurant"><div class="restaurant-banner ${place.banner}"><span>${place.name}</span><small>${place.kind}</small></div><h2>${place.name}</h2><p class="restaurant-address">${place.address}</p><a class="restaurant-phone" href="tel:${place.phoneLink}">${place.phone}</a>${place.hours ? `<p class="restaurant-hours">${place.hours}</p>` : ''}<a class="restaurant-map" href="https://yandex.ru/maps/?text=${encodeURIComponent(place.address)}" target="_blank" rel="noopener">Показать на карте →</a><div class="buttons"><a class="submit" href="${place.website}" target="_blank" rel="noopener">${place.siteLabel}</a><a class="submit secondary" href="${place.booking}" target="_blank" rel="noopener">Забронировать</a></div></article>`).join('')}</div>`;
+  view.innerHTML = `
+    <h1 class="page-title">Рестораны</h1>
+    <div class="restaurant-grid">
+      ${places.map((place) => `
+        <article class="restaurant ${place.banner}">
+          <header class="restaurant-banner">
+            <h2><img src="assets/restaurants/${place.banner}.svg" alt="${place.name}" width="600" height="340"></h2>
+            <span class="restaurant-floor">Этаж <strong>${place.floor}</strong></span>
+          </header>
+          <dl class="restaurant-details">
+            <dt>Адрес</dt>
+            <dd>${place.address}</dd>
+            <dt>Телефон</dt>
+            <dd><a class="restaurant-phone" href="tel:${place.phoneLink}">${place.phone}</a></dd>
+            ${place.hours ? `<dt>Режим работы</dt><dd class="restaurant-hours">${place.hours}</dd>` : ''}
+          </dl>
+          <a class="restaurant-map" href="https://yandex.ru/maps/?text=${encodeURIComponent(`${place.address}, ${place.floor} этаж`)}" target="_blank" rel="noopener">Показать на карте →</a>
+          <div class="buttons">
+            <a class="submit" href="${place.website}" target="_blank" rel="noopener">${place.siteLabel}</a>
+            <a class="submit secondary" href="${place.booking}" target="_blank" rel="noopener">Забронировать</a>
+          </div>
+        </article>
+      `).join('')}
+    </div>`;
 }
 function renderContact() {
   view.innerHTML = `<div class="contact-panel"><h1>Мы на связи</h1><p>Поможем с выбором блюд, заказом и бронированием.</p><a class="submit" href="tel:+73952611200">+7 (3952) 611-200</a><a class="submit secondary" href="https://t.me/confidentialrecipe" target="_blank" rel="noopener">Telegram «Подушки»</a></div>`;

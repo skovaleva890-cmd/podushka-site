@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" fill="none">
+  <title>Подушка — каждое утро, день и вечер</title>
+  <defs>
+    <g id="wordmark" stroke-width="7.5">
+      <path d="M4 40V4h43v36"/>
+      <rect x="61" y="4" width="40" height="32" rx="16"/>
+      <path d="M111 50V36h51v14M115 36Q122 28 122 4h34v32M169 1l17 34M205 1l-20 42q-4 9-16 7"/>
+      <path d="M216 0v36h42V0M237 0v36M272 0v40M272 18h34L319 1M306 18l15 21"/>
+      <ellipse cx="343.5" cy="20" rx="16.5" ry="16"/>
+      <path d="M362 0v40"/>
+    </g>
+    <clipPath id="strip"><path d="M0 108h600v232H0z"/></clipPath>
+  </defs>
+  <path fill="#fff" d="M0 0h600v340H0z"/>
+  <use href="#wordmark" transform="translate(31 37) scale(.56)" stroke="#fa500c"/>
+  <g clip-path="url(#strip)">
+    <path fill="#fa5008" d="M0 108h600v232H0z"/>
+    <g stroke="#ffdbc7" stroke-width=".76">
+      <path d="M235.5 95.5a128.5 128.5 0 0 0 0 257"/>
+      <circle cx="364" cy="224" r="128.5"/>
+      <path d="M235.5 108v232"/>
+    </g>
+    <use href="#wordmark" transform="translate(39 157) scale(.46)" stroke="white"/>
+    <g stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(365 248)">
+        <path d="M0 0v19M12 0 1 9l12 10 M16 19 24 0l8 19m-13-6h10 M35 0l9 9-10 10M45 0v19M55 0l-9 9 10 10"/>
+        <path d="M58 23v-4h18v4M60 19q3-4 3-19h10v19 M96 9.5q0-9.5-8-9.5t-8 9.5 8 9.5 8-9.5z M112 0h-12v19h12M100 9h11"/>
+        <path d="M121 0l7 14m7-14-8 16q-1 3-5 3 M137 0h15m-7.5 0v19 M155 19V0h7a5.5 5.5 0 0 1 0 11h-7"/>
+        <path d="M187 9.5q0-9.5-8-9.5t-8 9.5 8 9.5 8-9.5z M191 16l-1.5 6"/>
+      </g>
+      <g transform="translate(363 282)">
+        <path d="M0 23v-4h18v4M2 19Q5 15 5 0h10v19 M34 0H22v19h12M22 9h11 M38 0v19M52 0v19M38 9h14 M57 0v19h7a5.5 5.5 0 0 0 0-11h-7"/>
+        <path d="M80 0v19L94 0v19 M105 9h7a4.5 4.5 0 0 0 0-9h-7v19h8a5 5 0 0 0 0-10h-1 M134 0h-12v19h12M122 9h11"/>
+        <path d="M138 0v6q0 7 13 4M151 0v19 M168 0h-12v19h12M156 9h11 M172 19V0h7a5.5 5.5 0 0 1 0 11h-7"/>
+      </g>
+    </g>
+  </g>
+</svg>

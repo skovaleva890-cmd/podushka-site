@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <title>Гайд — Твой проводник</title>
+  <defs>
+    <clipPath id="strip"><path d="M0 108h600v232H0z"/></clipPath>
+    <linearGradient id="silk" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#161616"/>
+      <stop offset=".18" stop-color="#939393"/>
+      <stop offset=".45" stop-color="#ddd"/>
+      <stop offset=".77" stop-color="#aaa"/>
+      <stop offset="1" stop-color="#fafafa"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1=".1" x2="1" y2=".6">
+      <stop stop-color="#0b0b0b"/>
+      <stop offset=".27" stop-color="#343434"/>
+      <stop offset=".48" stop-color="#101010"/>
+      <stop offset=".69" stop-color="#555"/>
+      <stop offset=".82" stop-color="#111"/>
+      <stop offset="1" stop-color="#eee"/>
+    </linearGradient>
+    <pattern id="lines" width="4" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(13)">
+      <path d="M.5 0v8M2.5 0v8" stroke="#111" stroke-width=".75"/>
+      <path d="M1.5 0v8M3.5 0v8" stroke="#fff" stroke-width=".55"/>
+      <path d="M0 0l4 4M0 4l4 4" stroke="#000" stroke-width=".48"/>
+    </pattern>
+    <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0h3v3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
+      <path d="M0 1.5h3M1.5 0v3" stroke="#000" stroke-opacity=".6" stroke-width=".9"/>
+    </pattern>
+    <path id="left" d="M-25 91Q45-67 171 52C290-75 374 96 319 207L339 269H-25Z"/>
+    <path id="back" d="M62 7C134 9 170 26 262-4S419-39 475 46Q527 88 483 198L469 196C524 30 377 12 360 112Q357 198 266 220C246 90 205 6 62 7Z"/>
+    <path id="fold" d="M199-39C72 79 82 245 161 284L318 267C233 154 296 109 326 61Q285-25 199-39Z"/>
+    <path id="inner" d="M247-40C150 91 120 261 238 273L286 283C164 206 231 104 324-18Z"/>
+    <path id="loop" d="M212 6C331 26 383 130 359 243Q416 214 447 226C463 100 380 36 306-10Z"/>
+    <path id="edge" d="M330-29C416 32 469 101 432 221L455 214C516 68 420 43 415-33Z"/>
+  </defs>
+  <path fill="#fff" d="M0 0h600v340H0z"/>
+  <g transform="translate(63 25) skewX(-11)" fill-rule="evenodd">
+    <path d="M0 44V11H21V18H8V44ZM16 44L31 11H40L55 44H46L43 37H28L25 44ZM30 31H41L35.5 18Z"/>
+    <path d="M55 11H63V32L78 11H86V44H78V23L63 44H55ZM61 1 66 0Q70 6 75 0L80 1Q79 8 70.5 8T61 1Z"/>
+    <path d="M89 44V37H95L105 11H114L128 37H132V44ZM103 37H119L110 20Z"/>
+    <path d="M134 11 166 24V31L134 44V36L156 27.5 134 19Z"/>
+  </g>
+  <g clip-path="url(#strip)">
+    <g transform="translate(0 108) scale(1.02 .95)">
+      <use href="#left" fill="url(#silk)"/>
+      <use href="#left" fill="url(#weave)" opacity=".59"/>
+      <use href="#back" fill="url(#ink)"/>
+      <use href="#back" fill="url(#weave)" opacity=".65"/>
+      <use href="#edge" fill="url(#ink)"/>
+      <use href="#edge" fill="url(#lines)"/>
+      <path d="M271 160Q320 165 316 200L362 244H304Z" fill="#fff"/>
+      <use href="#fold" fill="url(#ink)"/>
+      <use href="#fold" fill="url(#lines)" opacity=".45"/>
+      <use href="#inner" fill="url(#ink)"/>
+      <use href="#inner" fill="url(#weave)" opacity=".54"/>
+      <use href="#loop" fill="url(#ink)"/>
+      <use href="#loop" fill="url(#lines)" opacity=".69"/>
+      <path d="M292-17C388 37 440 150 419 242Q407 227 366 234C430 181 304 11 216 5Z" fill="url(#weave)" opacity=".78"/>
+      <path d="M413-6Q523 81 477 195M346-9Q465 89 428 223M242 2Q385 42 356 247" fill="none" stroke="white" stroke-width="2.8"/>
+    </g>
+  </g>
+  <text transform="translate(582 325) rotate(-90)" textLength="202" lengthAdjust="spacingAndGlyphs"
+        font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="3">ТВОЙ ПРОВОДНИК</text>
+</svg>
