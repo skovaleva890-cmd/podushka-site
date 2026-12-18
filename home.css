@@ -1,51 +1,8 @@
-@font-face {
-  font-family: Mulish;
-  src: url("assets/fonts/mulish-cyrillic.woff2") format("woff2");
-  font-weight: 300 800;
-  font-display: swap;
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: Mulish;
-  src: url("assets/fonts/mulish-latin.woff2") format("woff2");
-  font-weight: 300 800;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 /* The photograph replaces the ordinary page header on the home screen. */
-body:has(.cafe) { background: #eceae5; }
 #app:has(.cafe) .topbar { display: none; }
 #view:has(.cafe) { max-width: none; padding: 0; }
 body:has(.cafe-zoom[open]) { overflow: hidden; }
-#app:has(.cafe) .bottom-nav {
-  font-family: Mulish, Arial, sans-serif;
-  background: #201b18fa;
-  color: #fff;
-  border-top: 1px solid #ffffff2b;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-#app:has(.cafe) .bottom-nav a { color: #e8dfd7; }
-#app:has(.cafe) .bottom-nav a:is(.active,:hover) { color: #ffc2a3; }
-@media (min-width: 741px) {
-  #app:has(.cafe) .bottom-nav {
-    bottom: 14px;
-    padding: 3px 8px;
-    width: min(660px, 94vw);
-    border: 1px solid #ffffff38;
-    border-radius: 40px;
-  }
-  #app:has(.cafe) .bottom-nav a { font-size: 0; gap: 0; justify-content: center; min-height: 44px; }
-  #app:has(.cafe) .bottom-nav span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-  #app:has(.cafe) .bottom-nav a.active { background: #ffffff19; border-radius: 30px; }
-}
 .cafe {
-  --burgundy: #842629;
-  --paper: #eceae5;
-  --gutter: clamp(24px, 4vw, 72px);
-  --nav-height: calc(56px + max(10px, env(safe-area-inset-bottom)));
   color: #141412;
   font: 400 16px/1.5 Mulish, Arial, sans-serif;
   background: var(--paper);
@@ -138,7 +95,7 @@ body:has(.cafe-zoom[open]) { overflow: hidden; }
   white-space: nowrap;
   font-size: 10px;
 }
-.cafe-feedback:hover { background: #a33638; }
+.cafe-feedback:hover { background: var(--accent-hover); }
 .cafe-copy {
   flex: 1;
   display: flex;
@@ -207,7 +164,7 @@ body:has(.cafe-zoom[open]) { overflow: hidden; }
 .cafe-paper {
   position: relative;
   margin-top: -22px;
-  border-radius: clamp(32px,5vw,74px) clamp(32px,5vw,74px) 0 0;
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
   background: var(--paper);
   padding: clamp(72px, 7.5vw, 124px) 0 clamp(44px, 5vw, 80px);
 }
@@ -274,9 +231,6 @@ body:has(.cafe-zoom[open]) { overflow: hidden; }
   .cafe-gallery button:first-child, .cafe-gallery button:nth-child(2) { grid-area: auto; }
 }
 @media (max-width: 740px) {
-  .cafe { --gutter: 19px; }
-  #app:has(.cafe) .bottom-nav a { font-size: 17px; line-height: 1.2; gap: 5px; }
-  #app:has(.cafe) .bottom-nav span { font-size: clamp(10px, 2.9vw, 12px); font-weight: 600; }
   .cafe-header { grid-template-columns: 1fr auto; gap: 7px 10px; padding-top: 19px; }
   .cafe-brand { gap: 6px; }
   .cafe-brand img { width: 134px; height: auto; }
@@ -308,7 +262,6 @@ body:has(.cafe-zoom[open]) { overflow: hidden; }
   .cafe-lines dd { font-size: 15px; }
 }
 @media (max-width: 370px) {
-  .cafe { --gutter: 14px; }
   .cafe-links, .cafe-facts { font-size: 9px; }
   .cafe-lines div { grid-template-columns: 1fr; gap: 6px; }
 }

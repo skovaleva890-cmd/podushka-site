@@ -3,26 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#201b18">
   <title>Подушка — городское кафе</title>
-  <link rel="stylesheet" href="styles.css?v=5347c09">
-  <link rel="stylesheet" href="bonus.css">
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="styles.css?v=paper1">
+  <link rel="stylesheet" href="bonus.css?v=paper1">
+  <link rel="stylesheet" href="home.css?v=paper1">
 </head>
 <body>
+  <svg class="icon-set" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 3v6a3 3 0 0 0 6 0V3M6 3v18M19 3c-3 0-5 5-5 11h5m0-11v18"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8Zm4 2V7a4 4 0 1 1 8 0v3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21ZM9 8h6m-6 5h4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM7 3v5m10-5v5M3 11h18m-13 5h3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 8H4c0-2 2-3 2-8ZM10 20q2 3 4 0"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 6 7 0 12 6c5-6 14 0 8 7Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10q0 5-7 12Q5 15 5 10a7 7 0 1 1 14 0Zm-4.5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
   <div id="app">
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="На главную">подушка <span>городское кафе</span></a>
-      <button class="contact" data-route="contact" aria-label="Мы на связи">◌ <span>Мы на связи</span></button>
-    </header>
+    <div class="topbar"></div>
     <main id="view" tabindex="-1"></main>
     <nav class="bottom-nav" aria-label="Основная навигация">
-      <a href="#home" data-nav="home">⌂<span>Главная</span></a>
-      <a href="#profile" data-nav="profile">♙<span>Профиль</span></a>
-      <a href="#menu" data-nav="menu">☷<span>Меню</span></a>
-      <a href="#cart" data-nav="cart">▱<span>Корзина</span><b id="cart-count" hidden></b></a>
+      <a href="#home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Главная</span></a>
+      <a href="#profile" data-nav="profile"><svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg><span>Профиль</span></a>
+      <a href="#menu" data-nav="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Меню</span></a>
+      <a href="#cart" data-nav="cart"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span>Корзина</span><b id="cart-count" hidden></b></a>
     </nav>
   </div>
-  <script src="app.js?v=5347c09" type="module"></script>
+  <script src="app.js?v=paper1" type="module"></script>
 </body>
 </html>

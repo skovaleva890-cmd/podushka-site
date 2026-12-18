@@ -8,11 +8,26 @@ const photos = [
 export const cafeHours = 'Ежедневно · 08:30–23:00';
 const booking = 'https://418328.restoplace.ws/';
 const reviews = 'https://2gis.ru/irkutsk/firm/70000001027592330/tab/reviews';
-const map = 'https://yandex.ru/maps/?text=' + encodeURIComponent('Подушка, Иркутск, ул. Депутатская, 74Б');
+export const map = 'https://yandex.ru/maps/?text=' + encodeURIComponent('Подушка, Иркутск, ул. Депутатская, 74Б');
 const arrow = '<svg aria-hidden="true" class="cafe-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg>';
 const photoPath = name => `assets/home/${name}.jpg`;
 const photoURL = (i, large = false) => photoPath(large && photos[i][2] ? photos[i][2] : photos[i][0]);
 const number = i => String(i + 1).padStart(2, '0');
+
+export function cafeHeader(home = false) {
+  return `<header class="cafe-header cafe-width">
+  <a class="cafe-brand" href="#home" aria-label="На главную">
+    <img src="assets/home/wordmark.svg" width="154" height="25" alt="Подушка">
+    <span>Иркутск · Городское кафе</span>
+  </a>
+  <nav class="cafe-links" aria-label="О кафе">
+    <a href="#menu">Меню</a>
+    <a href="${booking}" target="_blank" rel="noopener">Забронировать стол</a>
+    ${home ? '<button type="button" data-jump="visit">Контакты</button>' : '<a href="#contact">Контакты</a>'}
+  </nav>
+  <a class="cafe-feedback" href="${reviews}" target="_blank" rel="noopener" aria-label="Оставить отзыв в 2ГИС">Оставить отзыв ${arrow}</a>
+</header>`;
+}
 
 export function showCafe(view) {
   view.innerHTML = `
@@ -22,18 +37,7 @@ export function showCafe(view) {
           <source media="(min-width: 801px)" srcset="${photoURL(0, true)}">
           <img class="cafe-backdrop" src="${photoURL(0)}" alt="${photos[0][1]}" fetchpriority="high">
         </picture>
-        <header class="cafe-header cafe-width">
-          <div class="cafe-brand">
-            <img src="assets/home/wordmark.svg" width="154" height="25" alt="Подушка">
-            <span>Иркутск · Городское кафе</span>
-          </div>
-          <nav class="cafe-links" aria-label="О кафе">
-            <a href="#menu">Меню</a>
-            <a href="${booking}" target="_blank" rel="noopener">Забронировать стол</a>
-            <button type="button" data-jump="visit">Контакты</button>
-          </nav>
-          <a class="cafe-feedback" href="${reviews}" target="_blank" rel="noopener" aria-label="Оставить отзыв в 2ГИС">Оставить отзыв ${arrow}</a>
-        </header>
+        ${cafeHeader(true)}
 
         <div class="cafe-copy cafe-width">
           <h1 id="cafe-title">Каждое утро,<br>день и вечер</h1>

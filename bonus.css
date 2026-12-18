@@ -1,25 +1,15 @@
-.bonus-profile {
-  max-width: 520px;
-  margin: 0 auto;
-}
-
-.bonus-profile h2 {
-  margin: 0 0 8px;
-  font-size: 23px;
-}
-
 .bonus-profile > p {
-  margin: 0 0 14px;
-  color: #666;
+  margin: 16px 0 22px;
+  color: var(--muted);
   font-size: 14px;
 }
 
 .bonus-portal {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: #fff;
-  box-shadow: 0 8px 24px #0000000b;
+  box-shadow: none;
 }
 
 .bonus-frame {
@@ -31,7 +21,8 @@
 }
 
 .bonus-frame-fallback {
-  padding: 10px 12px 14px;
+  padding: 16px;
+  background: var(--panel);
   text-align: center;
   font-size: 13px;
 }

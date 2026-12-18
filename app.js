@@ -1,5 +1,7 @@
-import { showCafe } from './home.js';
+import { cafeHeader, cafeHours, map, showCafe } from './home.js?v=paper1';
 
+document.querySelector('.topbar').innerHTML = cafeHeader();
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const view = document.querySelector('#view');
 const cartCount = document.querySelector('#cart-count');
 const state = {
@@ -124,7 +126,7 @@ const productCard = (product) => {
   return `<article class="product-card">
     <div class="product-image-wrap">
       ${product.image ? `<img src="${esc(product.image)}" alt="${esc(product.name)}" loading="lazy">` : `<div class="product-placeholder" aria-label="${esc(product.category)}">${esc(product.category)}</div>`}
-      <button class="favorite ${favorite ? 'active' : ''}" data-favorite="${product.id}" aria-label="Избранное">♡</button>
+      <button class="favorite ${favorite ? 'active' : ''}" data-favorite="${product.id}" aria-label="Избранное" aria-pressed="${favorite}">${icon('heart')}</button>
     </div>
     <h3 class="product-name">${esc(product.name)}</h3>
     ${productInfo(product)}
@@ -143,12 +145,22 @@ const filtered = () => state.menu.items.filter((item) => {
 function renderHome() {
   showCafe(view);
 }
+function pageTitle(title, { back = false, location = false } = {}) {
+  return `<div class="page-cover">
+    ${back ? `<a class="profile-back" href="#profile">${icon('next')} Профиль</a>` : ''}
+    <h1 class="page-title">${title}</h1>
+    ${location ? `<a class="location" href="${map}" target="_blank" rel="noopener">${icon('pin')} Иркутск, Депутатская, 74Б</a>` : ''}
+  </div>`;
+}
+
 function renderMenu() {
   const chipsScrollLeft = document.querySelector('.chips')?.scrollLeft ?? 0;
   const items = filtered();
-  view.innerHTML = `<h1 class="page-title">Меню</h1><div class="location">Иркутск <span>⌄</span><a href="https://yandex.ru/maps/?text=${encodeURIComponent('Иркутск, Депутатская 74Б')}" target="_blank" rel="noopener">⌖</a></div>
-    <div class="search"><span>⌕</span><input id="search" type="search" placeholder="Поиск блюд" value="${esc(state.query)}"><button id="clear" ${state.query ? '' : 'hidden'}>×</button></div>
+  view.innerHTML = `${pageTitle('Меню', { location: true })}
+    <div class="menu-tools">
+    <div class="search">${icon('search')}<input id="search" type="search" aria-label="Поиск блюд" placeholder="Поиск блюд" value="${esc(state.query)}"><button id="clear" aria-label="Очистить поиск" ${state.query ? '' : 'hidden'}>×</button></div>
     <div class="chips"><button data-category="Все" class="${state.category === 'Все' ? 'active' : ''}">Всё меню</button>${state.menu.categories.map((cat) => `<button data-category="${esc(cat)}" class="${state.category === cat ? 'active' : ''}">${esc(cat)}</button>`).join('')}</div>
+    </div>
     <h2 class="results-title">${state.query ? 'Результаты поиска' : esc(state.category)} <em>${items.length}</em></h2>
     <div class="products">${items.length ? items.map(productCard).join('') : '<div class="empty"><h2>Ничего не нашлось</h2><p>Попробуйте другое название блюда.</p></div>'}</div>`;
   const chips = document.querySelector('.chips');
@@ -181,7 +193,7 @@ function renderCart() {
   const rows = cartItems();
   const schedule = getPickupSchedule();
   const lines = rows.map(({ key, product, modifiers, quantity, unitPrice }) => `<li><span>${esc(product.name)}${modifiers.length ? `<small class="cart-modifiers">Добавки: ${modifiers.map((item) => esc(item.optionLabel || item.name)).join(', ')}</small>` : ''}<small>${quantity} × ${money(unitPrice)}</small></span><strong>${money(unitPrice * quantity)}</strong><button data-remove="${esc(key)}" aria-label="Удалить">×</button></li>`).join('');
-  view.innerHTML = `<h1 class="page-title">Корзина</h1>${rows.length ? `<div class="cart-list"><ul>${lines}</ul><div class="cart-total"><span>Итого</span><strong>${money(cartTotal())}</strong></div></div>
+  view.innerHTML = `${pageTitle('Корзина')}${rows.length ? `<div class="cart-list"><ul>${lines}</ul><div class="cart-total"><span>Итого</span><strong>${money(cartTotal())}</strong></div></div>
     <form class="order-form" id="order-form"><h2>Оформить заявку</h2>
       <div class="modes"><button type="button" class="active" data-mode="pickup">Самовывоз</button><button type="button" data-mode="dinein">Поесть в кафе</button><button type="button" data-mode="guide">Поесть в Гайде</button></div>
       <label>Дата<input id="order-date" name="date" type="date" min="${schedule.date}" value="${schedule.date}" required></label>
@@ -191,7 +203,7 @@ function renderCart() {
       <label>Ваше имя<input name="name" autocomplete="name" required></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label>
       <label>Комментарий<textarea name="comment" rows="3"></textarea></label><button class="submit" type="submit">Отправить заявку</button>
       <p class="form-note">Заявка сохраняется в этом браузере для предпросмотра. Подключение Telegram выполняется через отдельный серверный обработчик.</p>
-    </form>` : `<div class="empty basket-empty"><div class="basket-icon">🛍</div><h2>Корзина пуста</h2><p>Перейдите в меню, чтобы выбрать блюда.</p><a class="submit" href="#menu">Перейти к товарам</a></div>`}`;
+    </form>` : `<div class="empty basket-empty"><div class="basket-icon">${icon('bag')}</div><h2>Корзина пуста</h2><p>Перейдите в меню, чтобы выбрать блюда.</p><a class="submit" href="#menu">Перейти к товарам</a></div>`}`;
   if (!rows.length) return;
   let mode = 'pickup';
   const dateInput = document.querySelector('#order-date');
@@ -230,11 +242,35 @@ function renderCart() {
     localStorage.setItem('podushka-standalone-last-order', JSON.stringify({ ...data, mode, fulfillment, total: cartTotal(), items: rows, createdAt: new Date().toISOString() }));
     state.cart = {};
     save();
-    view.innerHTML = `<div class="empty sent"><div class="sent-icon">✓</div><h1>Заявка сохранена</h1><p>Это локальный предпросмотр. Для приёма реальных заказов подключим серверный обработчик Telegram.</p><a class="submit" href="#menu">Вернуться в меню</a></div>`;
+    view.innerHTML = `${pageTitle('Корзина')}<div class="empty sent"><div class="sent-icon">${icon('check')}</div><h2>Заявка сохранена</h2><p>Это локальный предпросмотр. Для приёма реальных заказов подключим серверный обработчик Telegram.</p><a class="submit" href="#menu">Вернуться в меню</a></div>`;
   });
 }
+const profileLinks = [
+  ['cart', 'list', 'Мои заявки'],
+  ['profile-reserves', 'calendar', 'Мои резервы'],
+  ['profile-data', 'profile', 'Мои данные'],
+  ['profile-notifications', 'bell', 'История уведомлений'],
+  ['profile-notification-settings', 'tune', 'Настройки уведомлений'],
+  ['favorites', 'heart', 'Мои любимые блюда'],
+  ['mailto:podushkalounge@bk.ru', 'mail', 'Обратная связь'],
+];
 function renderProfile() {
-  view.innerHTML = `<h1 class="page-title">Профиль</h1><section class="bonus-profile"><h2>Бонусная карта</h2><p>Войдите по номеру телефона. Код подтверждения придёт в Telegram; баланс и QR загрузятся из БонусПлюс.</p><div class="bonus-mount"></div></section><section class="profile-section"><h2>Личный кабинет</h2><div class="profile-list"><a href="#cart"><span class="profile-icon" aria-hidden="true">▣</span><span class="profile-label">Мои заявки</span><span class="profile-arrow">›</span></a><a href="#profile-reserves"><span class="profile-icon" aria-hidden="true">♧</span><span class="profile-label">Мои резервы</span><span class="profile-arrow">›</span></a><a href="#profile-data"><span class="profile-icon" aria-hidden="true">♙</span><span class="profile-label">Мои данные</span><span class="profile-arrow">›</span></a><a href="#profile-notifications"><span class="profile-icon" aria-hidden="true">♧</span><span class="profile-label">История уведомлений</span><span class="profile-arrow">›</span></a><a href="#profile-notification-settings"><span class="profile-icon" aria-hidden="true">⚙</span><span class="profile-label">Настройки уведомлений</span><span class="profile-arrow">›</span></a><a href="#favorites"><span class="profile-icon" aria-hidden="true">♡</span><span class="profile-label">Мои любимые блюда</span><span class="profile-arrow">›</span></a><a href="mailto:podushkalounge@bk.ru"><span class="profile-icon" aria-hidden="true">✉</span><span class="profile-label">Обратная связь</span><span class="profile-arrow">›</span></a></div></section>`;
+  view.innerHTML = `${pageTitle('Профиль')}
+    <div class="profile-layout">
+      <section class="bonus-profile">
+        <h2>Бонусная карта</h2>
+        <p>Войдите по номеру телефона. Код придёт в Telegram. После входа здесь появятся баланс и QR-код «БонусПлюс».</p>
+        <div class="bonus-mount"></div>
+      </section>
+      <section class="profile-section">
+        <h2>Личный кабинет</h2>
+        <div class="profile-list">${profileLinks.map(([route, symbol, label]) => `
+          <a href="${route.startsWith('mailto:') ? route : '#' + route}">
+            ${icon(symbol)}<span class="profile-label">${label}</span>${icon('next')}
+          </a>`).join('')}
+        </div>
+      </section>
+    </div>`;
   document.querySelector('.bonus-mount').append(bonusPortal);
 }
 function renderProfileSection(route) {
@@ -245,21 +281,30 @@ function renderProfileSection(route) {
     'profile-notification-settings': { title: 'Настройки уведомлений', text: 'Управление уведомлениями появится здесь после подключения уведомлений сайта.', action: '' },
   }[route];
   if (!sections) return false;
-  view.innerHTML = `<a class="profile-back" href="#profile">← Профиль</a><h1 class="page-title">${sections.title}</h1><section class="profile-empty"><div class="profile-empty-icon" aria-hidden="true">${route === 'profile-notification-settings' ? '⚙' : '♡'}</div><p>${sections.text}</p>${sections.action}</section>`;
+  const [, symbol] = profileLinks.find(([id]) => id === route);
+  view.innerHTML = `${pageTitle(sections.title, { back: true })}
+    <section class="profile-empty">${icon(symbol)}<p>${sections.text}</p>${sections.action}</section>`;
   return true;
 }
 function renderFavorites() {
   const favorites = state.menu.items.filter((item) => state.favorites.includes(item.id));
-  view.innerHTML = `<a class="profile-back" href="#profile">← Профиль</a><h1 class="page-title">Мои любимые блюда</h1>${favorites.length ? `<div class="products">${favorites.map(productCard).join('')}</div>` : `<div class="empty"><div class="basket-icon">♡</div><h2>Пока нет любимых блюд</h2><p>Отмечайте сердечком блюда в меню, чтобы сохранить их здесь.</p><a class="submit" href="#menu">Перейти в меню</a></div>`}`;
+  view.innerHTML = `${pageTitle('Мои любимые блюда', { back: true })}${favorites.length ? `<div class="products">${favorites.map(productCard).join('')}</div>` : `<div class="empty"><div class="basket-icon">${icon('heart')}</div><h2>Пока нет любимых блюд</h2><p>Отмечайте сердечком блюда в меню, чтобы сохранить их здесь.</p><a class="submit" href="#menu">Перейти в меню</a></div>`}`;
 }
 function renderContact() {
-  view.innerHTML = `<div class="contact-panel"><h1>Мы на связи</h1><p>Поможем с выбором блюд, заказом и бронированием.</p><a class="submit" href="tel:+73952611200">+7 (3952) 611-200</a><a class="submit secondary" href="https://t.me/confidentialrecipe" target="_blank" rel="noopener">Telegram «Подушки»</a></div>`;
+  view.innerHTML = `${pageTitle('Контакты')}<div class="contact-panel"><h2>Мы на связи</h2><a class="address-link" href="${map}" target="_blank" rel="noopener">Иркутск, ул. Депутатская, 74Б · 2 этаж</a><p>${cafeHours}</p><p>Поможем с выбором блюд, заказом и бронированием.</p><a class="submit" href="tel:+73952611200">+7 (3952) 611-200</a><a class="submit secondary" href="https://t.me/confidentialrecipe" target="_blank" rel="noopener">Telegram «Подушки»</a></div>`;
 }
 function render() {
   if (location.hash === '#restaurants') history.replaceState(history.state, '', '#home');
   const route = location.hash.slice(1) || 'home';
   parkBonusPortal();
-  document.querySelectorAll('[data-nav]').forEach((link) => link.classList.toggle('active', link.dataset.nav === route));
+  const current = route.startsWith('profile-') || route === 'favorites' ? 'profile' : route;
+  view.dataset.page = current;
+  document.querySelectorAll('[data-nav]').forEach(link => {
+    const active = link.dataset.nav === current;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
   if (route === 'menu') renderMenu(); else if (route === 'cart') renderCart(); else if (route === 'profile') renderProfile(); else if (route === 'favorites') renderFavorites(); else if (['profile-reserves', 'profile-data', 'profile-notifications', 'profile-notification-settings'].includes(route)) renderProfileSection(route); else if (route === 'contact') renderContact(); else renderHome();
   updateCartBadge();
 }
@@ -279,6 +324,8 @@ document.addEventListener('click', (event) => {
   if (add || minus || remove || favorite) { save(); if (location.hash === '#cart') renderCart(); else if (location.hash === '#menu') renderMenu(); else render(); }
   if (category) renderMenu();
 });
-document.querySelector('.contact').addEventListener('click', () => { location.hash = 'contact'; });
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => {
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+});
 fetch('data/menu.json').then((response) => response.json()).then((menu) => { state.menu = menu; render(); }).catch(() => { view.innerHTML = '<div class="empty"><h2>Не удалось загрузить меню</h2><p>Проверьте, что сайт открыт через локальный сервер.</p></div>'; });
