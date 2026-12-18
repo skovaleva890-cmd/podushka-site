@@ -1,4 +1,4 @@
-import { cafeHours, showCafe } from './home.js';
+import { showCafe } from './home.js';
 
 const view = document.querySelector('#view');
 const cartCount = document.querySelector('#cart-count');
@@ -252,45 +252,15 @@ function renderFavorites() {
   const favorites = state.menu.items.filter((item) => state.favorites.includes(item.id));
   view.innerHTML = `<a class="profile-back" href="#profile">← Профиль</a><h1 class="page-title">Мои любимые блюда</h1>${favorites.length ? `<div class="products">${favorites.map(productCard).join('')}</div>` : `<div class="empty"><div class="basket-icon">♡</div><h2>Пока нет любимых блюд</h2><p>Отмечайте сердечком блюда в меню, чтобы сохранить их здесь.</p><a class="submit" href="#menu">Перейти в меню</a></div>`}`;
 }
-function renderRestaurants() {
-  const places = [
-    { name: 'Подушка', address: 'Иркутск, ул. Депутатская, 74Б', floor: 2, phone: '+7 (3952) 611-200', phoneLink: '+73952611200', hours: cafeHours, website: 'https://pdshka.ru/', siteLabel: 'Сайт кафе', booking: 'https://418328.restoplace.ws/', banner: 'podushka' },
-    { name: 'Dziro', address: 'Иркутск, ул. Свердлова, 36', floor: 2, phone: '+7 (901) 665-55-92', phoneLink: '+79016655592', hours: 'Ежедневно · 12:00–00:00\nПо выходным — до 02:00', website: 'https://mydziro.ru/', siteLabel: 'Сайт Dziro', booking: 'https://dziro.restoplace.ws/', banner: 'dziro' },
-    { name: 'Гайд', address: 'Иркутск, ул. Депутатская, 74Б', floor: 1, phone: '+7 (3952) 48-82-28', phoneLink: '+73952488228', hours: 'Ежедневно · 10:00–02:00', website: 'https://guidelab.ru/irk', siteLabel: 'Сайт «Гайда»', booking: 'https://www.restoplace.ws/?address=6e5dca274468cba0d7d0&iframe=1&source=guidelab.ru', banner: 'guide' },
-  ];
-  view.innerHTML = `
-    <h1 class="page-title">Рестораны</h1>
-    <div class="restaurant-grid">
-      ${places.map((place) => `
-        <article class="restaurant ${place.banner}">
-          <header class="restaurant-banner">
-            <h2><img src="assets/restaurants/${place.banner}.svg" alt="${place.name}" width="600" height="340"></h2>
-            <span class="restaurant-floor">Этаж <strong>${place.floor}</strong></span>
-          </header>
-          <dl class="restaurant-details">
-            <dt>Адрес</dt>
-            <dd>${place.address}</dd>
-            <dt>Телефон</dt>
-            <dd><a class="restaurant-phone" href="tel:${place.phoneLink}">${place.phone}</a></dd>
-            ${place.hours ? `<dt>Режим работы</dt><dd class="restaurant-hours">${place.hours}</dd>` : ''}
-          </dl>
-          <a class="restaurant-map" href="https://yandex.ru/maps/?text=${encodeURIComponent(`${place.address}, ${place.floor} этаж`)}" target="_blank" rel="noopener">Показать на карте →</a>
-          <div class="buttons">
-            <a class="submit" href="${place.website}" target="_blank" rel="noopener">${place.siteLabel}</a>
-            <a class="submit secondary" href="${place.booking}" target="_blank" rel="noopener">Забронировать</a>
-          </div>
-        </article>
-      `).join('')}
-    </div>`;
-}
 function renderContact() {
   view.innerHTML = `<div class="contact-panel"><h1>Мы на связи</h1><p>Поможем с выбором блюд, заказом и бронированием.</p><a class="submit" href="tel:+73952611200">+7 (3952) 611-200</a><a class="submit secondary" href="https://t.me/confidentialrecipe" target="_blank" rel="noopener">Telegram «Подушки»</a></div>`;
 }
 function render() {
+  if (location.hash === '#restaurants') history.replaceState(history.state, '', '#home');
   const route = location.hash.slice(1) || 'home';
   parkBonusPortal();
   document.querySelectorAll('[data-nav]').forEach((link) => link.classList.toggle('active', link.dataset.nav === route));
-  if (route === 'menu') renderMenu(); else if (route === 'cart') renderCart(); else if (route === 'profile') renderProfile(); else if (route === 'favorites') renderFavorites(); else if (['profile-reserves', 'profile-data', 'profile-notifications', 'profile-notification-settings'].includes(route)) renderProfileSection(route); else if (route === 'restaurants') renderRestaurants(); else if (route === 'contact') renderContact(); else renderHome();
+  if (route === 'menu') renderMenu(); else if (route === 'cart') renderCart(); else if (route === 'profile') renderProfile(); else if (route === 'favorites') renderFavorites(); else if (['profile-reserves', 'profile-data', 'profile-notifications', 'profile-notification-settings'].includes(route)) renderProfileSection(route); else if (route === 'contact') renderContact(); else renderHome();
   updateCartBadge();
 }
 document.addEventListener('click', (event) => {
