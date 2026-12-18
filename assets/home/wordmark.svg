@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -4 370 60" fill="none" stroke="#fff">
+  <title>Подушка</title>
+  <g id="wordmark" stroke-width="7.5">
+      <path d="M4 40V4h43v36"/>
+      <rect x="61" y="4" width="40" height="32" rx="16"/>
+      <path d="M111 50V36h51v14M115 36Q122 28 122 4h34v32M169 1l17 34M205 1l-20 42q-4 9-16 7"/>
+      <path d="M216 0v36h42V0M237 0v36M272 0v40M272 18h34L319 1M306 18l15 21"/>
+      <ellipse cx="343.5" cy="20" rx="16.5" ry="16"/>
+      <path d="M362 0v40"/>
+    </g>
+</svg>

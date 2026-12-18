@@ -1,3 +1,5 @@
+import { cafeHours, showCafe } from './home.js';
+
 const view = document.querySelector('#view');
 const cartCount = document.querySelector('#cart-count');
 const state = {
@@ -7,7 +9,6 @@ const state = {
   cart: JSON.parse(localStorage.getItem('podushka-standalone-cart') || '{}'),
   favorites: JSON.parse(localStorage.getItem('podushka-standalone-favorites') || '[]'),
 };
-let homeSlideIndex = 0;
 const bonusLoginUrl = 'https://k.bonusplus.pro/new/#/business/login?linkId=PUMRVP93';
 const bonusCardUrl = 'https://k.bonusplus.pro/new/#/business/app?linkId=PUMRVP93';
 let resumeBonusCard = false;
@@ -140,44 +141,7 @@ const filtered = () => state.menu.items.filter((item) => {
   return inCategory && words.every((word) => searchable.includes(word));
 });
 function renderHome() {
-  const slideCategories = ['Завтраки', 'Салаты и боулы', 'Горячее', 'Паста', 'Десерты'];
-  const slides = slideCategories.map((category) => state.menu.items.find((item) => item.category === category)).filter(Boolean);
-  const hero = slides[homeSlideIndex % (slides.length || 1)] || state.menu.items[0];
-  const featured = state.menu.items.slice(0, 4);
-  view.innerHTML = `<section class="hero" aria-label="Популярные блюда">
-    <img data-hero-image src="${esc(hero?.image || '')}" alt="${esc(hero?.name || 'Блюдо кафе Подушка')}">
-    <div class="hero-caption"><p data-hero-category>${esc(hero?.category || 'городское кафе')}</p><h1 data-hero-title>${esc(hero?.name || 'Каждое утро, день и вечер')}</h1><a href="#menu">Смотреть меню <span aria-hidden="true">→</span></a></div>
-  </section>
-  <div class="hero-dots" role="group" aria-label="Выбрать слайд">${slides.map((slide, index) => `<button type="button" class="${index === homeSlideIndex ? 'active' : ''}" data-slide-index="${index}" aria-label="${index + 1}. ${esc(slide.name)}" aria-current="${index === homeSlideIndex ? 'true' : 'false'}"></button>`).join('')}</div>
-  <section class="home-newyear"><div><small>Новогоднее меню · Предзаказ на 30–31 декабря</small><h2>Праздничный стол без хлопот</h2><p>Выберите блюда к Новому году и оставьте предзаказ на удобную дату.</p></div><a href="https://pdshka.ru/newyear-2027" target="_blank" rel="noopener">Открыть новогоднее меню <span aria-hidden="true">→</span></a></section>
-  <div class="home-actions"><a class="action primary" href="#menu">Меню «Подушки» <span>→</span></a><a class="action soft" href="https://418328.restoplace.ws/" target="_blank" rel="noopener"><b>Забронировать стол</b><small>Будем ждать вас в «Подушке»</small><span>→</span></a></div>
-  <section><div class="section-head"><h2>Вкусно каждый день</h2><a href="#menu">Всё меню</a></div><div class="products">${featured.map(productCard).join('')}</div></section>
-  <section class="home-details"><div class="home-details-heading"><small>Каждое утро, день и вечер</small><h2>Место, куда легко заглянуть</h2><p>Завтраки в любое время, сезонные новинки и неспешные ужины в городском кафе «Подушка».</p></div><div class="home-highlights"><article><span aria-hidden="true">☀</span><h3>Завтраки весь день</h3><p>Начинайте утро тогда, когда удобно вам.</p></article><article><span aria-hidden="true">✦</span><h3>Еда на каждый день</h3><p>Понятные блюда, к которым хочется возвращаться.</p></article><article><span aria-hidden="true">♡</span><h3>Бонусы за визиты</h3><p>Войдите в профиль, чтобы открыть свою карту гостя.</p><a href="#profile">Открыть профиль →</a></article></div></section>
-  <section class="home-order"><div><small>Как вам удобнее?</small><h2>Заберите заказ или оставайтесь в гостях</h2><p>Выберите блюда в меню и укажите способ получения в корзине.</p></div><div class="home-order-options"><a href="#menu"><b>Самовывоз</b><span>Закажите заранее →</span></a><a href="#menu"><b>Поесть в кафе</b><span>Укажите время и число гостей →</span></a><a href="#menu"><b>Поесть в Гайде</b><span>Выберите этот вариант в корзине →</span></a></div></section>
-  <section class="home-visit"><div><small>Иркутск · Депутатская, 74Б</small><h2>Ждём вас в «Подушке»</h2><p>Ежедневно · 09:00–23:00 · 2 этаж</p><a class="visit-phone" href="tel:+73952611200">+7 (3952) 611-200</a></div><div class="visit-links"><a class="submit" href="https://yandex.ru/maps/?text=${encodeURIComponent('Иркутск, ул. Депутатская, 74Б') }" target="_blank" rel="noopener">Построить маршрут</a><a class="submit secondary" href="#restaurants">Другие заведения</a></div></section>`;
-  const setSlide = (nextIndex) => {
-    homeSlideIndex = (nextIndex + slides.length) % slides.length;
-    const slide = slides[homeSlideIndex];
-    const image = document.querySelector('[data-hero-image]');
-    image.src = slide.image;
-    image.alt = slide.name;
-    document.querySelector('[data-hero-category]').textContent = slide.category;
-    document.querySelector('[data-hero-title]').textContent = slide.name;
-    document.querySelectorAll('[data-slide-index]').forEach((button, index) => {
-      button.classList.toggle('active', index === homeSlideIndex);
-      button.setAttribute('aria-current', index === homeSlideIndex ? 'true' : 'false');
-    });
-  };
-  document.querySelectorAll('[data-slide-index]').forEach((button) => button.addEventListener('click', () => setSlide(Number(button.dataset.slideIndex))));
-  const heroFrame = document.querySelector('.hero');
-  let touchStartX = null;
-  heroFrame.addEventListener('pointerdown', (event) => { touchStartX = event.clientX; });
-  heroFrame.addEventListener('pointerup', (event) => {
-    if (touchStartX === null) return;
-    const distance = event.clientX - touchStartX;
-    touchStartX = null;
-    if (Math.abs(distance) > 48) setSlide(homeSlideIndex + (distance < 0 ? 1 : -1));
-  });
+  showCafe(view);
 }
 function renderMenu() {
   const chipsScrollLeft = document.querySelector('.chips')?.scrollLeft ?? 0;
@@ -290,7 +254,7 @@ function renderFavorites() {
 }
 function renderRestaurants() {
   const places = [
-    { name: 'Подушка', address: 'Иркутск, ул. Депутатская, 74Б', floor: 2, phone: '+7 (3952) 611-200', phoneLink: '+73952611200', hours: 'Ежедневно · 09:00–23:00', website: 'https://pdshka.ru/', siteLabel: 'Сайт кафе', booking: 'https://418328.restoplace.ws/', banner: 'podushka' },
+    { name: 'Подушка', address: 'Иркутск, ул. Депутатская, 74Б', floor: 2, phone: '+7 (3952) 611-200', phoneLink: '+73952611200', hours: cafeHours, website: 'https://pdshka.ru/', siteLabel: 'Сайт кафе', booking: 'https://418328.restoplace.ws/', banner: 'podushka' },
     { name: 'Dziro', address: 'Иркутск, ул. Свердлова, 36', floor: 2, phone: '+7 (901) 665-55-92', phoneLink: '+79016655592', hours: 'Ежедневно · 12:00–00:00\nПо выходным — до 02:00', website: 'https://mydziro.ru/', siteLabel: 'Сайт Dziro', booking: 'https://dziro.restoplace.ws/', banner: 'dziro' },
     { name: 'Гайд', address: 'Иркутск, ул. Депутатская, 74Б', floor: 1, phone: '+7 (3952) 48-82-28', phoneLink: '+73952488228', hours: 'Ежедневно · 10:00–02:00', website: 'https://guidelab.ru/irk', siteLabel: 'Сайт «Гайда»', booking: 'https://www.restoplace.ws/?address=6e5dca274468cba0d7d0&iframe=1&source=guidelab.ru', banner: 'guide' },
   ];
