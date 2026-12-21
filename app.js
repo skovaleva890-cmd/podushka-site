@@ -195,11 +195,10 @@ function renderCart() {
   const lines = rows.map(({ key, product, modifiers, quantity, unitPrice }) => `<li><span>${esc(product.name)}${modifiers.length ? `<small class="cart-modifiers">Добавки: ${modifiers.map((item) => esc(item.optionLabel || item.name)).join(', ')}</small>` : ''}<small>${quantity} × ${money(unitPrice)}</small></span><strong>${money(unitPrice * quantity)}</strong><button data-remove="${esc(key)}" aria-label="Удалить">×</button></li>`).join('');
   view.innerHTML = `${pageTitle('Корзина')}${rows.length ? `<div class="cart-list"><ul>${lines}</ul><div class="cart-total"><span>Итого</span><strong>${money(cartTotal())}</strong></div></div>
     <form class="order-form" id="order-form"><h2>Оформить заявку</h2>
-      <div class="modes"><button type="button" class="active" data-mode="pickup">Самовывоз</button><button type="button" data-mode="dinein">Поесть в кафе</button><button type="button" data-mode="guide">Поесть в Гайде</button></div>
+      <div class="modes"><button type="button" class="active" data-mode="pickup">Самовывоз</button><button type="button" data-mode="dinein">Поесть в кафе</button></div>
       <label>Дата<input id="order-date" name="date" type="date" min="${schedule.date}" value="${schedule.date}" required></label>
       <label>Время<input id="order-time" name="time" type="time" min="${schedule.date === schedule.today ? schedule.time : ''}" step="300" value="${schedule.time}" required><small id="order-time-help" class="order-field-help">${schedule.date === schedule.today ? `Уже учтены 30 минут на приготовление. Раньше ${schedule.time} сегодня выбрать нельзя.` : 'Выберите время. Если заказ на сегодня, оставим минимум 30 минут на приготовление.'}</small></label>
       <label class="guests" hidden>Количество гостей<input name="guests" type="number" min="1" value="2"></label>
-      <label class="table-number" hidden>Номер стола в «Гайде»<input name="tableNumber" type="number" min="1" inputmode="numeric" placeholder="Например, 12" disabled></label>
       <label>Ваше имя<input name="name" autocomplete="name" required></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label>
       <label>Комментарий<textarea name="comment" rows="3"></textarea></label><button class="submit" type="submit">Отправить заявку</button>
       <p class="form-note">Заявка сохраняется в этом браузере для предпросмотра. Подключение Telegram выполняется через отдельный серверный обработчик.</p>
@@ -226,19 +225,12 @@ function renderCart() {
     mode = button.dataset.mode;
     document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b === button));
     document.querySelector('.guests').hidden = mode === 'pickup';
-    const tableLabel = document.querySelector('.table-number');
-    const tableInput = tableLabel.querySelector('input');
-    tableLabel.hidden = mode !== 'guide';
-    tableInput.required = mode === 'guide';
-    tableInput.disabled = mode !== 'guide';
-    if (mode !== 'guide') tableInput.value = '';
   }));
   document.querySelector('#order-form').addEventListener('submit', (event) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget));
     if (mode === 'pickup') delete data.guests;
-    if (mode !== 'guide') delete data.tableNumber;
-    const fulfillment = { pickup: 'Самовывоз', dinein: 'Поесть в кафе', guide: 'Поесть в Гайде' }[mode];
+    const fulfillment = { pickup: 'Самовывоз', dinein: 'Поесть в кафе' }[mode];
     localStorage.setItem('podushka-standalone-last-order', JSON.stringify({ ...data, mode, fulfillment, total: cartTotal(), items: rows, createdAt: new Date().toISOString() }));
     state.cart = {};
     save();

@@ -301,7 +301,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .order-form :is(input,textarea):focus { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: 0; }
 .order-form textarea { resize: vertical; }
 .order-form .submit, .modifier-form .submit { width: 100%; }
-.modes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.modes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
 .modes button { min-width: 0; min-height: 48px; padding: 9px 5px; border: 1px solid var(--line); background: transparent; border-radius: 16px; font-size: 14px; line-height: 1.25; }
 .modes button.active { border-color: var(--accent); color: var(--accent); background: var(--soft); }
 @media (min-width: 921px) {
