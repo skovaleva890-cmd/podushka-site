@@ -15,9 +15,9 @@
 }
 
 :root {
-  --burgundy: #842629;
-  --accent: var(--burgundy);
-  --accent-hover: #a33638;
+  --orange: #fa500c;
+  --accent: var(--orange);
+  --accent-hover: #d94308;
   --ink: #1d1916;
   --muted: #625a54;
   --paper: #eceae5;
