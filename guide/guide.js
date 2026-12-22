@@ -19,6 +19,8 @@ const content = $('#content');
 const dishes = $('#dishes');
 const search = $('input[type=search]');
 const choices = new Map();
+const dishNotes = new Map();
+const guest = { name: '', phone: '', note: '' };
 const rub = n => Number(n).toLocaleString('ru-RU') + ' ₽';
 const clean = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const simplify = value => value.trim().toLowerCase().replaceAll('ё','е');
@@ -159,7 +161,7 @@ function review() {
   if (!demo || !choices.size) return;
   content.innerHTML = `<div class="inside">
     <p class="eyebrow">Гайд · Стол № ${tableNumber}</p>
-    <h2 id="modal-heading">Мой выбор</h2>
+    <h2 id="modal-heading">Корзина</h2>
     ${[...choices].map(([key,{item, extras, price, qty}])=>`
       <div class="summary-row">
         <strong>${label(item)}${extras.length ? '<small>+ ' + extras.map(label).join(', ') + '</small>' : ''}</strong>
@@ -169,12 +171,57 @@ function review() {
           ${qty}
           <button data-adjust="1" aria-label="Добавить · ${label(item)}" ${qty>=99?'disabled':''}>${icon('plus')}</button>
         </div>
+        <label class="dish-note">Комментарий к блюду<textarea data-dish-note="${key}" rows="2" maxlength="300" placeholder="Например: соус отдельно, без лука">${clean(dishNotes.get(key) || '')}</textarea></label>
       </div>`).join('')}
     <div class="total">Итого <span>${rub(total())}</span></div>
-    <p class="hint">Заказ пока не отправляется на кухню. Содержимое списка сбросится после обновления страницы.</p>
-    <button class="action">Вернуться в меню</button>
+    <form class="order-form">
+      <h3>Данные гостя</h3>
+      <label>Имя<input name="guest-name" autocomplete="name" maxlength="80" required value="${clean(guest.name)}" placeholder="Как к вам обращаться"></label>
+      <label>Телефон<input name="guest-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required value="${clean(guest.phone)}" placeholder="+7 900 000-00-00"></label>
+      <label>Комментарий к заказу<textarea name="guest-note" rows="3" maxlength="500" placeholder="Общие пожелания к заказу">${clean(guest.note)}</textarea></label>
+      <p class="hint">Заявка пока не отправляется сотрудникам. Скопируйте её и передайте сотруднику кафе. Данные и корзина останутся только на этой странице и сбросятся после её закрытия.</p>
+      <button class="action" type="submit">Скопировать заявку</button>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </form>
   </div>`;
-  content.querySelector('.action').onclick = () => dialog.close();
+  const form = content.querySelector('.order-form');
+  form.addEventListener('input', event => {
+    if (event.target.matches('[data-dish-note]')) dishNotes.set(event.target.dataset.dishNote, event.target.value);
+    if (event.target.name === 'guest-name') guest.name = event.target.value;
+    if (event.target.name === 'guest-phone') guest.phone = event.target.value;
+    if (event.target.name === 'guest-note') guest.note = event.target.value;
+  });
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const lines = [...choices].map(([key,{item, extras, price, qty}]) => {
+      const details = [`${item.optionLabel || item.name}${extras.length ? ` (${extras.map(extra => extra.optionLabel || extra.name).join(', ')})` : ''} × ${qty} — ${rub(price * qty)}`];
+      const note = (dishNotes.get(key) || '').trim();
+      if (note) details.push(`  Пожелание: ${note}`);
+      return details.join('\n');
+    });
+    const request = [
+      `Заявка из меню «Гайд» · стол № ${tableNumber}`,
+      `Гость: ${guest.name.trim()}`,
+      `Телефон: ${guest.phone.trim()}`,
+      '', ...lines, '', `Итого: ${rub(total())}`,
+      guest.note.trim() ? `Комментарий к заказу: ${guest.note.trim()}` : ''
+    ].filter(line => line !== undefined).join('\n');
+    const status = form.querySelector('.copy-status');
+    try {
+      await navigator.clipboard.writeText(request);
+      status.textContent = 'Заявка скопирована. Передайте её сотруднику кафе.';
+    } catch {
+      status.textContent = 'Не удалось скопировать автоматически. Выделите текст заявки и скопируйте вручную.';
+      const output = document.createElement('textarea');
+      output.className = 'request-copy';
+      output.readOnly = true;
+      output.value = request;
+      form.append(output);
+      output.focus();
+      output.select();
+    }
+  };
   show();
 }
 
@@ -184,7 +231,7 @@ content.addEventListener('click', event => {
   const key = button.closest('[data-key]').dataset.key;
   const line = choices.get(key);
   line.qty += Number(button.dataset.adjust);
-  if (!line.qty) choices.delete(key);
+  if (!line.qty) { choices.delete(key); dishNotes.delete(key); }
   const scroll = dialog.scrollTop;
   refreshSelection();
   if (!choices.size) return dialog.close();

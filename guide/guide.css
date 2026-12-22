@@ -99,6 +99,19 @@ body:has(dialog[open]){overflow:hidden}
 .step button{min-width:38px;height:38px}
 .step svg{width:16px}
 .total{justify-content:space-between;padding-top:16px;font-size:21px;font-weight:800}
+.dish-note,.order-form>label{display:grid;gap:6px;color:#444;font-size:13px;font-weight:700}
+.dish-note{grid-column:1/-1;margin-top:5px}
+.dish-note textarea,.order-form input,.order-form textarea,.request-copy{width:100%;border:1px solid #cfcfcf;border-radius:10px;background:white;padding:11px 12px;color:var(--ink);font:500 15px/1.4 Mulish,Arial,sans-serif;resize:vertical}
+.dish-note textarea:focus,.order-form input:focus,.order-form textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.order-form{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:14px}
+.order-form h3{margin:0;font-size:20px}
+.order-form>label{gap:7px}
+.order-form input{min-height:46px}
+.order-form textarea{min-height:78px}
+.order-form .hint{margin:0}
+.order-form .action{position:static;box-shadow:none;margin:0}
+.copy-status{font-size:14px;font-weight:700;color:#276747;min-height:0}
+.request-copy{height:150px}
 @media(hover:hover){.action:hover,.bag:hover,.foot>button:hover,.floating:hover{background:#303030}nav button[aria-pressed=false]:hover,.step button:enabled:hover{background:#e5e5e5}}
 @media(max-width:1050px){#dishes{grid-template-columns:repeat(3,minmax(0,1fr))}.find{width:186px}.filters{gap:12px}.hero{grid-template-columns:1.05fr 1fr}.art{align-self:center}}
 @media(max-width:760px){
