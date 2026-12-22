@@ -5,14 +5,46 @@ const tableNumber = /^(?:[1-9]|1\d|2[0-2]|10\d|11[0-4]|20\d|210)$/.test(tablePar
   ? Number(tableParam)
   : new URLSearchParams(location.search).get('preview') === 'table-12' ? 12 : null;
 const demo = tableNumber !== null;
-// Only kitchen sections. The shared seasonal category also contains drinks.
+// Separate kitchen and bar sections; seasonal specials are split by item.
 const kitchenSections = [
   'Завтраки', 'Яичные блюда', 'Каши', 'Салаты и боулы', 'Супы', 'Горячее',
   'Паста', 'Фастфуд', 'Закуски', 'Десерты', 'Спешл', 'Полуфабрикаты'
 ];
-const seasonalDishes = new Set(['654274471653', '765233109533', '840630366563']);
-const isDish = item => !item.hiddenFromMenu && kitchenSections.includes(item.category)
-  && (item.category !== 'Спешл' || seasonalDishes.has(item.id));
+const barSections = [
+  'Кофе', 'Чай', 'Смузи', 'Милкшейки', 'Лимонады', 'Чайные коктейли',
+  'Авторские коктейли', 'Классические коктейли', 'Красное вино', 'Белое вино',
+  'Розовое вино', 'Игристое вино', 'Безалкогольное вино', 'Спешл'
+];
+const seasonalFood = new Set(['654274471653', '765233109533', '840630366563']);
+const seasonalDrinks = new Set(['608884940513', '514254327443', '161958372323', '387640435613', '572098178953']);
+const guideImageOverrides = {
+  '654274471653': '../assets/guide/special-batat-fries.jpg',
+  '765233109533': '../assets/guide/special-pumpkin-soup.jpg',
+  '840630366563': '../assets/guide/special-plum-pie.jpg',
+  '679649125341': '../assets/guide/carbonara.jpg',
+  '934988732571': '../assets/guide/pancakes-chocolate.jpg',
+  '914903536211': '../assets/guide/olivier.jpg',
+  '526855644671': '../assets/guide/roastbeef-coleslaw.jpg',
+  '851422093552': '../assets/guide/chicken-mozzarella.jpg',
+  '613459945381': '../assets/guide/shakshuka.jpg',
+  '858588846142': '../assets/guide/brownie.jpg',
+  '372685592221': '../assets/guide/caesar.jpg'
+};
+const guideImagePositions = {
+  '840630366563': 'center 82%',
+  '679649125341': 'center 70%',
+  '934988732571': 'center 72%',
+  '914903536211': 'center 72%',
+  '526855644671': 'center 72%',
+  '851422093552': 'center 72%',
+  '613459945381': 'center 70%',
+  '858588846142': 'center 72%',
+  '372685592221': 'center 72%'
+};
+const isKitchenItem = item => !item.hiddenFromMenu && (kitchenSections.includes(item.category)
+  && (item.category !== 'Спешл' || seasonalFood.has(item.id)));
+const isBarItem = item => !item.hiddenFromMenu && (barSections.includes(item.category)
+  && (item.category !== 'Спешл' || seasonalDrinks.has(item.id)));
 const $ = selector => document.querySelector(selector);
 const dialog = $('dialog');
 const content = $('#content');
@@ -27,6 +59,8 @@ const simplify = value => value.trim().toLowerCase().replaceAll('ё','е');
 const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 const label = item => clean(item.optionLabel || item.name);
 let section = 'Всё';
+let menuType = 'Кухня';
+let sections = [];
 const extrasByDish = new Map();
 let menu;
 if (demo) {
@@ -49,16 +83,18 @@ function dishExtras(item, addons) {
 
 function renderMenu() {
   const query = simplify(search.value);
-  const items = menu.filter(item =>
+  const items = menu.filter(item => (menuType === 'Кухня' ? isKitchenItem(item) : isBarItem(item)) &&
     (section === 'Всё' || section === item.category) &&
     simplify(item.name).includes(query)
   );
-  $('#heading').innerHTML = (query ? 'Результаты' : section === 'Всё' ? 'Все блюда' : section)
+  $('#heading').innerHTML = (query ? 'Результаты' : section === 'Всё' ? (menuType === 'Кухня' ? 'Все блюда' : 'Все напитки') : section)
     + `<small>${items.length}</small>`;
   dishes.innerHTML = items.map(item => {
+    const image = guideImageOverrides[item.id] || item.image;
+    const imagePosition = guideImagePositions[item.id] || 'center center';
     return `<article>
       <div class="photo">
-        <img src="${clean(item.image)}" alt="" loading="lazy">
+        <img src="${clean(image)}" alt="" style="object-position:${imagePosition}" loading="lazy">
         ${item.weight || item.category === 'Полуфабрикаты' ? `<span>${clean(item.weight || 'Полуфабрикат')}</span>` : ''}
       </div>
       <h3><button data-read="${item.id}">${label(item)}</button></h3>
@@ -100,6 +136,30 @@ function selectCategory(button) {
   if ($('#kitchen').getBoundingClientRect().top < $('header').offsetHeight) $('#kitchen').scrollIntoView();
 }
 
+function renderSections() {
+  sections = (menuType === 'Кухня' ? kitchenSections : barSections)
+    .filter(key => menu.some(item => item.category === key && (menuType === 'Кухня' ? isKitchenItem(item) : isBarItem(item))));
+  $('nav').innerHTML = ['Всё', ...sections].map(key =>
+    `<button aria-pressed="${section===key}">${key}</button>`
+  ).join('');
+  $('#sections').innerHTML = ['Всё', ...sections].map(key => {
+    const count = key === 'Всё'
+      ? menu.filter(item => menuType === 'Кухня' ? isKitchenItem(item) : isBarItem(item)).length
+      : menu.filter(item => item.category === key && (menuType === 'Кухня' ? isKitchenItem(item) : isBarItem(item))).length;
+    return `<option value="${key}">${key} · ${count}</option>`;
+  }).join('');
+}
+
+function selectMenuType(button) {
+  menuType = button.dataset.menuType;
+  for (const other of document.querySelectorAll('[data-menu-type]')) {
+    other.setAttribute('aria-selected', String(other === button));
+  }
+  section = 'Всё';
+  renderSections();
+  renderMenu();
+}
+
 function total() {
   return [...choices.values()].reduce((sum, line) => sum + line.qty * line.price,0);
 }
@@ -121,7 +181,7 @@ function nutritionInfo(item) {
 function readDish(item) {
   const extras = extrasByDish.get(item.id);
   content.innerHTML = `
-    <img class="cover" alt="" src="${clean(item.image)}">
+    <img class="cover" alt="" src="${clean(guideImageOverrides[item.id] || item.image)}" style="object-position:${guideImagePositions[item.id] || 'center center'}">
     <div class="inside">
       <p class="eyebrow">${[demo && `Стол № ${tableNumber}`, item.category, item.weight, rub(item.price)].filter(Boolean).map(clean).join(' · ')}</p>
       <h2 id="modal-heading">${label(item)}</h2>
@@ -257,25 +317,27 @@ dishes.addEventListener('click', event => {
 });
 
 async function start() {
-  const response = await fetch('../data/menu.json');
-  if (!response.ok) throw new Error('Menu unavailable');
-  const data = await response.json();
-  const catalog = new Map(data.items.filter(isDish).map(item => [item.id,item]));
+  const [response, barResponse] = await Promise.all([
+    fetch('../data/menu.json'),
+    fetch('../data/bar-menu.json')
+  ]);
+  if (!response.ok || !barResponse.ok) throw new Error('Menu unavailable');
+  const [data, barData] = await Promise.all([response.json(), barResponse.json()]);
+  const catalog = new Map([
+    ...data.items.filter(isKitchenItem),
+    ...barData.items
+  ].map(item => [item.id,item]));
   const addons = data.items.filter(item => item.hiddenFromMenu && (item.addonGroup || item.modifierFor));
-  const sections = kitchenSections.filter(key => [...catalog.values()].some(item => item.category === key));
+  const foodSections = kitchenSections.filter(key => [...catalog.values()].some(item => item.category === key));
   const firstRow = ['613459945381','708153293662','964801691222','858588846142'];
-  const ids = new Set([...firstRow, ...sections.flatMap(key =>
+  const ids = new Set([...firstRow, ...foodSections.flatMap(key =>
     [...catalog.values()].filter(item => item.category === key).map(item => item.id))]);
+  for (const item of catalog.values()) ids.add(item.id);
   menu = [...ids].map(id => catalog.get(id)).filter(Boolean);
   if (!menu.length) throw new Error('Menu empty');
   for (const item of menu) extrasByDish.set(item.id, dishExtras(item, addons));
-  $('nav').innerHTML = ['Всё', ...sections].map(key =>
-    `<button aria-pressed="${section===key}">${key}</button>`
-  ).join('');
-  $('#sections').innerHTML = ['Всё', ...sections].map(key => {
-    const count = key === 'Всё' ? menu.length : menu.filter(item => item.category === key).length;
-    return `<option value="${key}">${key} · ${count}</option>`;
-  }).join('');
+  renderSections();
+  document.querySelectorAll('[data-menu-type]').forEach(button => button.onclick = () => selectMenuType(button));
   $('#sections').onchange = event => selectCategory($('nav').children[event.target.selectedIndex]);
   $('nav').onclick = event => {
     if (event.target.closest('button')) selectCategory(event.target.closest('button'));
