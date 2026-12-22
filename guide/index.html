@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Гайд · Меню кухни</title>
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js?v=tables1"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="plate" viewBox="0 0 24 24"><path d="M1 18h22M3 15a9 9 0 0 1 18 0ZM12 6V3m-2 0h4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand" aria-label="Гайд, в начало страницы"></a>
+      <span class="mode">Демо</span>
+      <span class="desk" id="desk">Меню кухни</span>
+      <button class="bag" data-review hidden><svg aria-hidden="true"><use href="#plate"/></svg>Мой выбор <span id="amount">0</span></button>
+    </div>
+  </header>
+  <main id="top">
+    <section class="wrap hero">
+      <div class="lead">
+        <p class="eyebrow">Кухня «Подушки»</p>
+        <h1>Меню за столом</h1>
+        <p id="context">Пример меню. Для выбора блюд отсканируйте QR-код на столе.</p>
+        <a class="action" href="#kitchen" id="browse">Смотреть блюда <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="art" aria-hidden="true"></div>
+    </section>
+    <section id="kitchen" class="wrap">
+      <div class="filters">
+        <div class="categories">
+          <label class="picker" title="Все разделы">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg>
+            <select id="sections" aria-label="Все разделы меню"></select>
+          </label>
+          <nav aria-label="Категории блюд"></nav>
+        </div>
+        <label class="find"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" placeholder="Поиск блюд" aria-label="Поиск блюд"></label>
+      </div>
+      <h2 id="heading" aria-live="polite">Меню кухни</h2>
+      <div id="dishes"><p role="status">Загружаем меню…</p></div>
+      <p class="note">Демонстрационное меню по каталогу «Подушки». Ассортимент и цены для «Гайда» пока не подтверждены.</p>
+    </section>
+  </main>
+  <button class="floating" data-review hidden><span>Мой выбор</span><strong aria-live="polite"></strong><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <dialog aria-labelledby="modal-heading">
+    <button class="close" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
+
