@@ -7,7 +7,7 @@ const photos = [
 ];
 export const cafeHours = 'Ежедневно · 08:30–23:00';
 const booking = 'https://418328.restoplace.ws/';
-const guideMenu = 'https://guidelabspb.ru/menu/';
+const guideMenu = 'https://skovaleva890-cmd.github.io/podushka-site/guide/';
 const reviews = 'https://2gis.ru/irkutsk/firm/70000001027592330/tab/reviews';
 export const map = 'https://yandex.ru/maps/?text=' + encodeURIComponent('Подушка, Иркутск, ул. Депутатская, 74Б');
 const arrow = '<svg aria-hidden="true" class="cafe-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg>';
