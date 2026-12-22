@@ -30,11 +30,11 @@ let menu;
 if (demo) {
   $('#desk').textContent = `Стол № ${tableNumber}`;
   $('h1').textContent = 'Меню кухни';
-  $('#context').textContent = 'Тестовый стол. Выбранные блюда не отправляются на кухню.';
+  $('#context').textContent = 'Заказ пока не отправляется на кухню.';
   $('#browse').firstChild.textContent = 'Выбрать блюда ';
 } else {
   $('#desk').textContent = 'Без стола';
-  $('#context').textContent = 'Стол не определён. Сейчас доступен только просмотр блюд.';
+  $('#context').textContent = 'Чтобы указать номер стола, отсканируйте QR-код на столе.';
 }
 
 function dishExtras(item, addons) {
@@ -171,7 +171,7 @@ function review() {
         </div>
       </div>`).join('')}
     <div class="total">Итого <span>${rub(total())}</span></div>
-    <p class="hint">Тестовый стол. Выбор сохраняется до обновления страницы. В кассу и на кухню ничего не отправляется.</p>
+    <p class="hint">Заказ пока не отправляется на кухню. Содержимое списка сбросится после обновления страницы.</p>
     <button class="action">Вернуться в меню</button>
   </div>`;
   content.querySelector('.action').onclick = () => dialog.close();
