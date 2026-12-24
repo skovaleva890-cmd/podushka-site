@@ -4,7 +4,7 @@
 body:has(.cafe-zoom[open]) { overflow: hidden; }
 .cafe {
   color: #141412;
-  font: 400 16px/1.5 Mulish, Arial, sans-serif;
+  font: 400 16px/1.5 Futura, "Century Gothic", Mulish, Arial, sans-serif;
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
 }
