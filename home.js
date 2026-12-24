@@ -1,5 +1,5 @@
 const photos = [
-  ['home-01', 'Светлый зал «Подушки» с растениями у окон', 'home-01-large'],
+  ['home-header', 'Светлый зал «Подушки» с растениями у окон'],
   ['home-02', 'Бариста готовит кофе в «Подушке»'],
   ['home-03', 'Подача блюд за столом в «Подушке»'],
   ['home-04', 'Завтрак в кафе «Подушка»'],
@@ -96,6 +96,9 @@ export function showCafe(view) {
           <div><dt>Бонусная карта</dt><dd><a href="#profile">Открыть профиль ${arrow}</a></dd></div>
         </dl>
       </section>
+      <figure class="cafe-bottom-photo">
+        <img src="assets/home/home-bottom.jpg" alt="Барная стойка кафе «Подушка» с вывеской" loading="lazy">
+      </figure>
       <dialog class="cafe-zoom" aria-label="Просмотр фотографий">
         <button type="button" class="cafe-close" aria-label="Закрыть" autofocus>×</button>
         <img alt="">

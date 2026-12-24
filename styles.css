@@ -39,7 +39,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font: 400 16px/1.5 Futura, "Century Gothic", Mulish, Arial, sans-serif;
+  font: 400 16px/1.5 Mulish, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   padding-bottom: calc(var(--nav-height) + 24px);
 }
@@ -188,7 +188,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .chips button:hover { border-color: var(--accent); }
 .chips button.active { border-color: var(--accent); color: #fff; background: var(--accent); }
 .results-title { font-size: clamp(26px,2.4vw,36px); margin: var(--space) 0 22px; }
-.results-title em { vertical-align: super; font: 700 13px Futura, "Century Gothic", Mulish, Arial, sans-serif; color: var(--accent); letter-spacing: 0; }
+.results-title em { vertical-align: super; font: 700 13px Mulish, Arial, sans-serif; color: var(--accent); letter-spacing: 0; }
 .products { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,2vw,28px); }
 .product-card { background: var(--panel); border-radius: var(--radius); display: flex; flex-direction: column; min-width: 0; padding: 0 var(--card-gap) var(--card-gap); --card-gap: clamp(16px,1.5vw,24px); }
 .product-image-wrap { position: relative; margin-inline: calc(-1 * var(--card-gap)); }

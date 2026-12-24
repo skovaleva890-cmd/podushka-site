@@ -4,7 +4,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
-body{margin:0;color:var(--ink);font:500 16px/1.45 Futura,"Century Gothic",Mulish,Arial,sans-serif;background:white;padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+body{margin:0;color:var(--ink);font:500 16px/1.45 Mulish,Arial,sans-serif;background:white;padding-bottom:calc(95px + env(safe-area-inset-bottom))}
 svg{height:21px;width:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .icons{position:absolute;height:0;width:0}
 button,input,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
@@ -101,7 +101,7 @@ body:has(dialog[open]){overflow:hidden}
 .total{justify-content:space-between;padding-top:16px;font-size:21px;font-weight:800}
 .dish-note,.order-form>label{display:grid;gap:6px;color:#444;font-size:13px;font-weight:700}
 .dish-note{grid-column:1/-1;margin-top:5px}
-.dish-note textarea,.order-form input,.order-form textarea,.request-copy{width:100%;border:1px solid #cfcfcf;border-radius:10px;background:white;padding:11px 12px;color:var(--ink);font:500 15px/1.4 Futura,"Century Gothic",Mulish,Arial,sans-serif;resize:vertical}
+.dish-note textarea,.order-form input,.order-form textarea,.request-copy{width:100%;border:1px solid #cfcfcf;border-radius:10px;background:white;padding:11px 12px;color:var(--ink);font:500 15px/1.4 Mulish,Arial,sans-serif;resize:vertical}
 .dish-note textarea:focus,.order-form input:focus,.order-form textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
 .order-form{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:14px}
 .order-form h3{margin:0;font-size:20px}
