@@ -200,6 +200,7 @@ body:has(.cafe-zoom[open]) { overflow: hidden; }
 .cafe-lines dd { font-size: 17px; }
 .cafe-reviews { display: grid; justify-items: start; gap: 14px; }
 .cafe-reviews a + a { font-size: .9em; color: #554f49; }
+.cafe-reviews small { display: block; max-width: 34em; margin-top: .35em; font-size: .78em; line-height: 1.45; }
 .cafe-lines a { text-decoration: underline; text-underline-offset: 5px; gap: 7px; }
 .cafe-lines a:hover { color: var(--orange); }
 .cafe-zoom {

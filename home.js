@@ -99,6 +99,7 @@ export function showCafe(view) {
           <div><dt>Отзывы</dt><dd class="cafe-reviews">
             <a href="${reviews}" target="_blank" rel="noopener">Оставить отзыв в 2ГИС ${arrow}</a>
             <a href="https://yandex.ru/maps/org/podushka/180576774607/reviews/" target="_blank" rel="noopener">Оставить отзыв в Яндекс Картах ${arrow}</a>
+            <a href="https://instagram.com/podushka.cafe" target="_blank" rel="noopener">Instagram ${arrow}<small>Meta Platforms Inc. признана экстремистской организацией; её деятельность запрещена в РФ.</small></a>
           </dd></div>
           <div><dt>Бонусная карта</dt><dd><a href="#profile">Открыть профиль ${arrow}</a></dd></div>
         </dl>
