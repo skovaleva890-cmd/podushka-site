@@ -103,9 +103,6 @@ export function showCafe(view) {
           <div><dt>Бонусная карта</dt><dd><a href="#profile">Открыть профиль ${arrow}</a></dd></div>
         </dl>
       </section>
-      <figure class="cafe-bottom-photo">
-        <img src="assets/home/home-bottom.jpg" alt="Вывеска кафе «Подушка» над барной стойкой" loading="lazy">
-      </figure>
       <dialog class="cafe-zoom" aria-label="Просмотр фотографий">
         <button type="button" class="cafe-close" aria-label="Закрыть" autofocus>×</button>
         <img alt="">
