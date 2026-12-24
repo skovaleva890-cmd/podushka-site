@@ -94,7 +94,7 @@ export function showCafe(view) {
         </div>
         <dl class="cafe-lines">
           <div><dt>Режим работы</dt><dd>${cafeHours}</dd></div>
-          <div><dt>Позвонить</dt><dd><a href="tel:+73952611200">+7 (3952) 611-200</a></dd></div>
+          <div><dt>Позвонить</dt><dd><a href="tel:+73952611200">+7 (3952) 611-200</a><br><a href="tel:+79021743731">+7 (902) 174-37-31</a></dd></div>
           <div><dt>Бронь</dt><dd><a href="${booking}" target="_blank" rel="noopener">Забронировать стол ${arrow}</a></dd></div>
           <div><dt>Отзывы</dt><dd class="cafe-reviews">
             <a href="${reviews}" target="_blank" rel="noopener">Оставить отзыв в 2ГИС ${arrow}</a>
