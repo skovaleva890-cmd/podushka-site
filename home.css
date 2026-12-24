@@ -48,13 +48,13 @@ body:has(.cafe-zoom[open]) { overflow: hidden; }
     mask-image: linear-gradient(90deg, transparent, #000 31%);
   }
 }
-.cafe-bright .cafe-backdrop { filter: brightness(.66); }
+.cafe-bright .cafe-backdrop { filter: brightness(.78); }
 .cafe-hero::before {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(90deg, #0d0906bc, #100b0778 44%, transparent 77%),
-    linear-gradient(180deg, #090503a6, transparent 26%, transparent 59%, #0c0806ed);
+    linear-gradient(90deg, #0d0906a6, #100b0750 44%, transparent 77%),
+    linear-gradient(180deg, #09050366, transparent 26%, transparent 59%, #0c0806b3);
 }
 .cafe-header, .cafe-facts, .cafe-down, .cafe-map, .cafe-lines dt {
   font-size: 11px;
@@ -244,11 +244,11 @@ body:has(.cafe-zoom[open]) { overflow: hidden; }
   .cafe-copy h1 { font-size: clamp(37px, 10.6vw, 54px); }
   .cafe-copy p { font-size: 15px; line-height: 1.48; max-width: 480px; }
   .cafe-copy p + p { display: none; }
-  .cafe-bright .cafe-backdrop { filter: brightness(.51); }
+  .cafe-bright .cafe-backdrop { filter: brightness(.67); }
   .cafe-hero::before {
     background:
-      linear-gradient(90deg, #09060469, transparent 88%),
-      linear-gradient(#100b0766, #100b07ad 38%, transparent 52%, transparent 57%, #0d0906bf 77%, #0c0806ed);
+      linear-gradient(90deg, #09060459, transparent 88%),
+      linear-gradient(#100b074d, #100b0780 38%, transparent 52%, transparent 57%, #0d09069c 77%, #0c0806b3);
   }
   .cafe-holiday { margin-top: auto; }
   .cafe .cafe-down { display: none; }

@@ -49,7 +49,7 @@ export function showCafe(view) {
         <div class="cafe-copy cafe-width">
           <h1 id="cafe-title">Каждое утро,<br>день и вечер</h1>
           <p>«Подушка» — городское кафе на Депутатской. У нас можно позавтракать в любое время, встретиться за обедом или собраться с друзьями на неспешный ужин.</p>
-          <p>Загляните на чашку кофе и устройтесь на мягком диване у окна, среди зелени.</p>
+          <p>Загляните на чашку кофе и устройтесь на мягком диване у окна или среди зелени.</p>
           <a class="cafe-holiday" href="https://pdshka.ru/newyear-2027" target="_blank" rel="noopener">
             <span class="cafe-star" aria-hidden="true">✳</span>
             <span>Новогоднее меню<small>Предзаказ на 30–31 декабря</small></span>${arrow}
