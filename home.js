@@ -98,7 +98,7 @@ export function showCafe(view) {
           <div><dt>Бронь</dt><dd><a href="${booking}" target="_blank" rel="noopener">Забронировать стол ${arrow}</a></dd></div>
           <div><dt>Отзывы</dt><dd class="cafe-reviews">
             <a href="${reviews}" target="_blank" rel="noopener">Оставить отзыв в 2ГИС ${arrow}</a>
-            <a href="https://pdshka.ru/feedback" target="_blank" rel="noopener">Другие площадки ${arrow}</a>
+            <a href="https://yandex.ru/maps/org/podushka/180576774607/reviews/" target="_blank" rel="noopener">Оставить отзыв в Яндекс Картах ${arrow}</a>
           </dd></div>
           <div><dt>Бонусная карта</dt><dd><a href="#profile">Открыть профиль ${arrow}</a></dd></div>
         </dl>
