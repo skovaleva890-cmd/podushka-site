@@ -1,4 +1,4 @@
-import { cafeHeader, cafeHours, map, showCafe } from './home.js?v=guide-link-1';
+import { cafeHeader, cafeHours, map, showCafe } from './home.js?v=header-no-guide-1';
 
 document.querySelector('.topbar').innerHTML = cafeHeader();
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
