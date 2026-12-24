@@ -198,7 +198,9 @@ body:has(.cafe-zoom[open]) { overflow: hidden; }
 .cafe-lines { border-top: 1px solid #aaa7a1; }
 .cafe-lines div { border-bottom: 1px solid #aaa7a1; display: grid; align-items: baseline; grid-template-columns: 36% 1fr; padding: 22px 0; }
 .cafe-lines dd { font-size: 17px; }
-.cafe-reviews { display: grid; justify-items: start; gap: 14px; }
+.cafe-phones { display: grid; justify-items: start; gap: 14px; }
+.cafe-reviews { display: grid; justify-items: start; gap: 20px; }
+.cafe-reviews a { padding-block: 8px; }
 .cafe-reviews a + a { font-size: .9em; color: #554f49; }
 .cafe-reviews small { display: block; max-width: 34em; margin-top: .35em; font-size: .78em; line-height: 1.45; }
 .cafe-lines a { text-decoration: underline; text-underline-offset: 5px; gap: 7px; }
