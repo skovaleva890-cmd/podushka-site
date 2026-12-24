@@ -1,9 +1,15 @@
-const photos = [
-  ['home-header', 'Светлый зал «Подушки» с растениями у окон'],
-  ['gallery-coffee', 'В кафе «Подушка» готовят кофе'],
-  ['gallery-dish', 'Блюдо кафе «Подушка» на деревянном столе'],
-  ['gallery-sign', 'Светящаяся вывеска кафе «Подушка» над стойкой'],
-  ['gallery-greenery', 'Зелёные растения в интерьере кафе «Подушка»'],
+const heroPhotos = [
+  ['hero-01', 'Интерьер кафе «Подушка» с видом на окна'],
+  ['hero-02', 'Бариста наливает молоко в кофе'],
+  ['hero-03', 'Мягкий диван и зелёные растения в кафе «Подушка»'],
+  ['hero-04', 'Зал кафе «Подушка» у окна'],
+  ['hero-05', 'Блюда кафе «Подушка» на деревянном столе'],
+];
+const galleryPhotos = [
+  ['home-02', 'Бариста готовит кофе в «Подушке»'],
+  ['home-03', 'Подача блюд за столом в «Подушке»'],
+  ['home-04', 'Завтрак в кафе «Подушка»'],
+  ['home-05', 'Интерьер кафе «Подушка» у окна'],
 ];
 export const cafeHours = 'Ежедневно · 08:30–23:00';
 const booking = 'https://418328.restoplace.ws/';
@@ -11,7 +17,8 @@ const reviews = 'https://2gis.ru/irkutsk/firm/70000001027592330/tab/reviews';
 export const map = 'https://yandex.ru/maps/?text=' + encodeURIComponent('Подушка, Иркутск, ул. Депутатская, 74Б');
 const arrow = '<svg aria-hidden="true" class="cafe-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 20 4M5 4h15v15"/></svg>';
 const photoPath = name => `assets/home/${name}.jpg`;
-const photoURL = (i, large = false) => photoPath(large && photos[i][2] ? photos[i][2] : photos[i][0]);
+const heroPhotoURL = i => photoPath(heroPhotos[i][0]);
+const galleryPhotoURL = i => photoPath(galleryPhotos[i][0]);
 const number = i => String(i + 1).padStart(2, '0');
 
 export function cafeHeader(home = false) {
@@ -34,8 +41,8 @@ export function showCafe(view) {
     <div class="cafe" id="home">
       <section class="cafe-hero" aria-labelledby="cafe-title" aria-roledescription="карусель">
         <picture>
-          <source media="(min-width: 801px)" srcset="${photoURL(0, true)}">
-          <img class="cafe-backdrop" src="${photoURL(0)}" alt="${photos[0][1]}" fetchpriority="high">
+          <source media="(min-width: 801px)" srcset="${heroPhotoURL(0)}">
+          <img class="cafe-backdrop" src="${heroPhotoURL(0)}" alt="${heroPhotos[0][1]}" fetchpriority="high">
         </picture>
         ${cafeHeader(true)}
 
@@ -53,8 +60,8 @@ export function showCafe(view) {
         <div class="cafe-width cafe-base">
           <div class="cafe-slides" role="group" aria-label="Фото на главной">
             <span class="cafe-position" aria-live="polite">01</span>
-            ${photos.map(([, alt], i) => `<button type="button" data-photo="${i}" aria-label="${alt}" aria-pressed="${i === 0}"></button>`).join('')}
-            <span>${number(photos.length - 1)}</span>
+            ${heroPhotos.map(([, alt], i) => `<button type="button" data-photo="${i}" aria-label="${alt}" aria-pressed="${i === 0}"></button>`).join('')}
+            <span>${number(heroPhotos.length - 1)}</span>
           </div>
           <dl class="cafe-facts">
             <div><dt>Адрес</dt><dd><a href="${map}" target="_blank" rel="noopener">Депутатская, 74Б · 2 этаж</a></dd></div>
@@ -71,9 +78,9 @@ export function showCafe(view) {
             <p>Тост с лососем или панкейки с карамелью? Заходите на завтрак хоть к открытию, хоть в шесть вечера.</p>
           </div>
           <div class="cafe-gallery" role="group" aria-label="Зал и завтраки">
-            ${photos.slice(1).map(([, alt], i) => `
-              <button type="button" data-enlarge="${i + 1}" aria-label="Увеличить фото. ${alt}" aria-haspopup="dialog">
-                <img src="${photoURL(i+1)}" alt="${alt}" loading="lazy">${arrow}
+            ${galleryPhotos.map(([, alt], i) => `
+              <button type="button" data-enlarge="${i}" aria-label="Увеличить фото. ${alt}" aria-haspopup="dialog">
+                <img src="${galleryPhotoURL(i)}" alt="${alt}" loading="lazy">${arrow}
               </button>`).join('')}
           </div>
         </div>
@@ -97,7 +104,7 @@ export function showCafe(view) {
         </dl>
       </section>
       <figure class="cafe-bottom-photo">
-        <img src="assets/home/home-bottom.jpg" alt="Барная стойка кафе «Подушка» с вывеской" loading="lazy">
+        <img src="assets/home/home-bottom.jpg" alt="Вывеска кафе «Подушка» над барной стойкой" loading="lazy">
       </figure>
       <dialog class="cafe-zoom" aria-label="Просмотр фотографий">
         <button type="button" class="cafe-close" aria-label="Закрыть" autofocus>×</button>
@@ -119,20 +126,20 @@ export function showCafe(view) {
   let enlarged = 1;
 
   function showPhoto(index) {
-    current = (index + photos.length) % photos.length;
-    cover.alt = photos[current][1];
-    wideCover.srcset = photoURL(current, true);
-    cover.src = photoURL(current);
+    current = (index + heroPhotos.length) % heroPhotos.length;
+    cover.alt = heroPhotos[current][1];
+    wideCover.srcset = heroPhotoURL(current);
+    cover.src = heroPhotoURL(current);
     hero.classList.toggle('cafe-bright', current > 0);
     hero.querySelector('.cafe-position').textContent = number(current);
     controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
   }
   function enlarge(index) {
-    enlarged = (index + photos.length) % photos.length;
+    enlarged = (index + galleryPhotos.length) % galleryPhotos.length;
     const img = dialog.querySelector('img');
-    img.alt = photos[enlarged][1];
-    img.src = photoURL(enlarged, true);
-    dialog.querySelector('span').textContent = `${number(enlarged)} / ${number(photos.length - 1)}`;
+    img.alt = galleryPhotos[enlarged][1];
+    img.src = galleryPhotoURL(enlarged);
+    dialog.querySelector('span').textContent = `${number(enlarged)} / ${number(galleryPhotos.length)}`;
   }
 
   view.querySelectorAll('[data-jump]').forEach(button => button.onclick = () => {
