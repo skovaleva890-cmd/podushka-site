@@ -74,8 +74,8 @@ export function showCafe(view) {
       <section class="cafe-paper" aria-labelledby="breakfast">
         <div class="cafe-width">
           <div class="cafe-intro">
-            <h2 tabindex="-1" id="breakfast">Завтраки весь день</h2>
-            <p>Тост с лососем или панкейки с карамелью? Заходите на завтрак хоть к открытию, хоть в шесть вечера.</p>
+            <h2 tabindex="-1" id="breakfast">Для любого повода — и просто так</h2>
+            <p>Позавтракайте в любое время, загляните на обед, поработайте в спокойной обстановке, встретьтесь с коллегой после работы или проведите вечер с семьёй. А если повод особенный — отметьте его у нас. «Подушка» рядом и в обычный день, и в важный.</p>
           </div>
           <div class="cafe-gallery" role="group" aria-label="Зал и завтраки">
             ${galleryPhotos.map(([, alt], i) => `
