@@ -170,6 +170,7 @@ body:has(.cafe-zoom[open]) { overflow: hidden; }
 }
 .cafe-intro, .cafe-visit { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; }
 .cafe-intro { margin-bottom: clamp(34px, 5vw, 70px); }
+.cafe-intro h2 { align-self: center; }
 .cafe h2 {
   scroll-margin-top: 56px;
   font-size: clamp(32px,3vw,48px);
