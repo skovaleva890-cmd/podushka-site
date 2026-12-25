@@ -169,73 +169,12 @@ function renderMenu() {
   search?.addEventListener('input', (event) => { state.query = event.target.value; renderMenu(); search.focus(); search.setSelectionRange(state.query.length, state.query.length); });
   document.querySelector('#clear')?.addEventListener('click', () => { state.query = ''; renderMenu(); });
 }
-function getPickupSchedule() {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Irkutsk', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
-  }).formatToParts(new Date()).map(({ type, value }) => [type, value]));
-  const today = `${parts.year}-${parts.month}-${parts.day}`;
-  const ready = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour), Number(parts.minute), Number(parts.second)) + 30 * 60 * 1000);
-  ready.setUTCMinutes(Math.ceil(ready.getUTCMinutes() / 5) * 5, 0, 0);
-  let date = `${ready.getUTCFullYear()}-${String(ready.getUTCMonth() + 1).padStart(2, '0')}-${String(ready.getUTCDate()).padStart(2, '0')}`;
-  let hour = ready.getUTCHours();
-  let minute = ready.getUTCMinutes();
-  if (hour < 9) { hour = 9; minute = 0; }
-  if (hour > 23 || (hour === 23 && minute > 0)) {
-    ready.setUTCDate(ready.getUTCDate() + 1);
-    date = `${ready.getUTCFullYear()}-${String(ready.getUTCMonth() + 1).padStart(2, '0')}-${String(ready.getUTCDate()).padStart(2, '0')}`;
-    hour = 9;
-    minute = 0;
-  }
-  return { today, date, time: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}` };
-}
 function renderCart() {
   const rows = cartItems();
-  const schedule = getPickupSchedule();
   const lines = rows.map(({ key, product, modifiers, quantity, unitPrice }) => `<li><span>${esc(product.name)}${modifiers.length ? `<small class="cart-modifiers">Добавки: ${modifiers.map((item) => esc(item.optionLabel || item.name)).join(', ')}</small>` : ''}<small>${quantity} × ${money(unitPrice)}</small></span><strong>${money(unitPrice * quantity)}</strong><button data-remove="${esc(key)}" aria-label="Удалить">×</button></li>`).join('');
   view.innerHTML = `${pageTitle('Корзина')}${rows.length ? `<div class="cart-list"><ul>${lines}</ul><div class="cart-total"><span>Итого</span><strong>${money(cartTotal())}</strong></div></div>
-    <form class="order-form" id="order-form"><h2>Оформить заявку</h2>
-      <div class="modes"><button type="button" class="active" data-mode="pickup">Самовывоз</button><button type="button" data-mode="dinein">Поесть в кафе</button></div>
-      <label>Дата<input id="order-date" name="date" type="date" min="${schedule.date}" value="${schedule.date}" required></label>
-      <label>Время<input id="order-time" name="time" type="time" min="${schedule.date === schedule.today ? schedule.time : ''}" step="300" value="${schedule.time}" required><small id="order-time-help" class="order-field-help">${schedule.date === schedule.today ? `Уже учтены 30 минут на приготовление. Раньше ${schedule.time} сегодня выбрать нельзя.` : 'Выберите время. Если заказ на сегодня, оставим минимум 30 минут на приготовление.'}</small></label>
-      <label class="guests" hidden>Количество гостей<input name="guests" type="number" min="1" value="2"></label>
-      <label>Ваше имя<input name="name" autocomplete="name" required></label><label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label>
-      <label>Комментарий<textarea name="comment" rows="3"></textarea></label><button class="submit" type="submit">Отправить заявку</button>
-      <p class="form-note">Заявка сохраняется в этом браузере для предпросмотра. Подключение Telegram выполняется через отдельный серверный обработчик.</p>
-    </form>` : `<div class="empty basket-empty"><div class="basket-icon">${icon('bag')}</div><h2>Корзина пуста</h2><p>Перейдите в меню, чтобы выбрать блюда.</p><a class="submit" href="#menu">Перейти к товарам</a></div>`}`;
-  if (!rows.length) return;
-  let mode = 'pickup';
-  const dateInput = document.querySelector('#order-date');
-  const timeInput = document.querySelector('#order-time');
-  const timeHelp = document.querySelector('#order-time-help');
-  let timeWasChosen = false;
-  const updateTimeForDate = (resetDefault = false) => {
-    timeInput.setCustomValidity('');
-    const sameDay = dateInput.value === schedule.today;
-    timeInput.min = sameDay ? schedule.time : '';
-    if (resetDefault && !timeWasChosen && !sameDay) timeInput.value = '09:00';
-    if (sameDay && (!timeInput.value || timeInput.value < schedule.time)) timeInput.value = schedule.time;
-    timeHelp.textContent = sameDay
-      ? `Уже учтены 30 минут на приготовление. Раньше ${schedule.time} сегодня выбрать нельзя.`
-      : 'Выберите удобное время. На приготовление закладываем минимум 30 минут.';
-  };
-  dateInput.addEventListener('change', () => updateTimeForDate(true));
-  timeInput.addEventListener('change', () => { timeWasChosen = true; updateTimeForDate(); });
-  document.querySelectorAll('[data-mode]').forEach((button) => button.addEventListener('click', () => {
-    mode = button.dataset.mode;
-    document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b === button));
-    document.querySelector('.guests').hidden = mode === 'pickup';
-  }));
-  document.querySelector('#order-form').addEventListener('submit', (event) => {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.currentTarget));
-    if (mode === 'pickup') delete data.guests;
-    const fulfillment = { pickup: 'Самовывоз', dinein: 'Поесть в кафе' }[mode];
-    localStorage.setItem('podushka-standalone-last-order', JSON.stringify({ ...data, mode, fulfillment, total: cartTotal(), items: rows, createdAt: new Date().toISOString() }));
-    state.cart = {};
-    save();
-    view.innerHTML = `${pageTitle('Корзина')}<div class="empty sent"><div class="sent-icon">${icon('check')}</div><h2>Заявка сохранена</h2><p>Это локальный предпросмотр. Для приёма реальных заказов подключим серверный обработчик Telegram.</p><a class="submit" href="#menu">Вернуться в меню</a></div>`;
-  });
+    <section class="order-form"><h2>Онлайн-заказы пока недоступны</h2><p>Заявка с сайта сейчас не передаётся в кафе. Чтобы оформить заказ, позвоните нам.</p><a class="submit" href="tel:+73952611200">Позвонить · +7 (3952) 611-200</a></section>` : `<div class="empty basket-empty"><div class="basket-icon">${icon('bag')}</div><h2>Корзина пуста</h2><p>Перейдите в меню, чтобы выбрать блюда.</p><a class="submit" href="#menu">Перейти к товарам</a></div>`}`;
+
 }
 const profileLinks = [
   ['cart', 'list', 'Мои заявки'],
