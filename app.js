@@ -131,7 +131,7 @@ const productCard = (product) => {
     <h3 class="product-name">${esc(product.name)}</h3>
     ${productInfo(product)}
     <div class="product-foot ${product.configGroup ? 'has-config' : ''}"><strong>${money(product.price)}</strong>
-      ${product.configGroup ? `<button class="add configure" data-configure="${esc(product.id)}">Выбрать добавки</button>` : quantity ? `<div class="counter"><button data-minus="${esc(product.id)}">−</button><span>${quantity}</span><button data-add="${esc(product.id)}">+</button></div>` : `<button class="add" data-add="${esc(product.id)}" aria-label="Добавить">+</button>`}
+      ${product.configGroup ? `<button class="add configure" data-configure="${esc(product.id)}">Выбрать добавки</button>` : quantity ? `<div class="counter"><button data-minus="${esc(product.id)}" aria-label="Уменьшить количество: ${esc(product.name)}">−</button><span>${quantity}</span><button data-add="${esc(product.id)}" aria-label="Увеличить количество: ${esc(product.name)}">+</button></div>` : `<button class="add" data-add="${esc(product.id)}" aria-label="Добавить">+</button>`}
     </div>
   </article>`;
 };
