@@ -1,4 +1,5 @@
-import { cafeHeader, cafeHours, map, showCafe } from './home.js?v=home-gallery-4';
+import { mealCheckout } from './checkout.js?v=meal2';
+import { cafeHeader, cafeHours, map, showCafe } from './home.js?v=home-gallery-5';
 
 document.querySelector('.topbar').innerHTML = cafeHeader();
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -60,7 +61,6 @@ const cartItems = () => Object.entries(state.cart)
     return { key, product, modifiers: [], quantity, unitPrice: product?.price || 0 };
   })
   .filter((row) => row.product && row.quantity > 0);
-const cartTotal = () => cartItems().reduce((sum, row) => sum + row.unitPrice * row.quantity, 0);
 const updateCartBadge = () => {
   const count = cartSize();
   cartCount.hidden = !count;
@@ -171,10 +171,17 @@ function renderMenu() {
 }
 function renderCart() {
   const rows = cartItems();
-  const lines = rows.map(({ key, product, modifiers, quantity, unitPrice }) => `<li><span>${esc(product.name)}${modifiers.length ? `<small class="cart-modifiers">Добавки: ${modifiers.map((item) => esc(item.optionLabel || item.name)).join(', ')}</small>` : ''}<small>${quantity} × ${money(unitPrice)}</small></span><strong>${money(unitPrice * quantity)}</strong><button data-remove="${esc(key)}" aria-label="Удалить">×</button></li>`).join('');
-  view.innerHTML = `${pageTitle('Корзина')}${rows.length ? `<div class="cart-list"><ul>${lines}</ul><div class="cart-total"><span>Итого</span><strong>${money(cartTotal())}</strong></div></div>
-    <section class="order-form"><h2>Онлайн-заказы пока недоступны</h2><p>Заявка с сайта сейчас не передаётся в кафе. Чтобы оформить заказ, позвоните нам.</p><a class="submit" href="tel:+73952611200">Позвонить · +7 (3952) 611-200</a></section>` : `<div class="empty basket-empty"><div class="basket-icon">${icon('bag')}</div><h2>Корзина пуста</h2><p>Перейдите в меню, чтобы выбрать блюда.</p><a class="submit" href="#menu">Перейти к товарам</a></div>`}`;
-
+  view.innerHTML = pageTitle('Корзина');
+  if (!rows.length) {
+    view.insertAdjacentHTML('beforeend', `<div class="empty basket-empty"><div class="basket-icon">${icon('bag')}</div><h2>Корзина пуста</h2><p>Перейдите в меню, чтобы выбрать блюда.</p><a class="submit" href="#menu">Перейти в меню</a></div>`);
+    return;
+  }
+  mealCheckout({view, rows, esc, money, icon, change(key, delta) {
+    if (delta) state.cart[key] = Math.max(1, Math.min(99, state.cart[key] + delta));
+    else delete state.cart[key];
+    save();
+    renderCart();
+  }});
 }
 const profileLinks = [
   ['cart', 'list', 'Мои заявки'],

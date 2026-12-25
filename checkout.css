@@ -1,0 +1,118 @@
+.meal-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 46px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.meal-card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: clamp(22px, 2.6vw, 38px);
+  margin: 0;
+  min-width: 0;
+}
+.meal-checkout [hidden] {display:none!important}
+.meal-top, .cart-total, .meal-controls, .venue-hint, .meal-top a {display:flex; align-items:center; gap:8px}
+.meal-top, .cart-total {justify-content:space-between; flex-wrap:wrap}
+.meal-top a {color:var(--accent); font-size:14px; font-weight:700; text-decoration:none; gap:3px}
+.meal-top a .icon {width:15px}
+.meal-checkout ul {list-style:none; margin:4px 0 0; padding:0}
+.meal-checkout li, .meal-review dl div {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:baseline;
+  gap:10px 16px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  font-weight:600;
+  line-height:1.35;
+}
+.meal-name {overflow-wrap:anywhere}
+.meal-name small {display:block; color:var(--muted); font-weight:400; margin-top:5px}
+.meal-controls {grid-column:1/-1; gap:6px; font-size:14px}
+.meal-controls span {min-width:22px; text-align:center}
+.meal-controls button {
+  background:var(--paper); border:0; border-radius:50%; padding:0;
+  height:36px; width:36px; font-size:21px; line-height:1; color:var(--accent);
+}
+.meal-controls button:disabled {color:#837872; opacity:.65; cursor:default}
+.meal-controls .erase {margin-left:auto; background:transparent; border-radius:0; width:auto; font-size:13px; font-weight:600}
+.meal-controls .erase:hover, .meal-top a:hover {text-decoration:underline}
+.cart-total {margin-top:20px; font-size:21px; font-weight:600; letter-spacing:-.03em}
+.sample {font-size:11px; color:var(--accent); background:var(--soft); border-radius:30px; padding:5px 10px; font-weight:700}
+.meal-form fieldset {border:0; min-width:0; padding:0; margin:22px 0 0}
+.meal-form legend {font-size:17px; font-weight:700; padding:0; margin:0 0 10px; letter-spacing:-.02em}
+.meal-tabs, .meal-times, .meal-pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.meal-pair[data-seating] {grid-template-columns:1fr}
+.meal-pair[data-seating] label {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.meal-pair[data-seating] input {width:80px;text-align:center;margin:0}
+.meal-tabs label,.meal-times label {position:relative;cursor:pointer}
+.meal-form :is(.meal-tabs,.meal-times) input {
+  position:absolute; width:1px; height:1px; opacity:0;
+}
+.meal-tabs span,.meal-times span {
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; min-height:46px; height:100%; padding:10px 6px;
+  font-size:14px; font-weight:700; line-height:1.32;
+  border:1px solid var(--line); border-radius:14px;
+}
+.meal-tabs :checked + span {background:var(--accent); border-color:var(--accent);color:white}
+.meal-times span {align-items:start; text-align:left; flex-direction:column; gap:4px; padding:13px 15px}
+.meal-times small {font-size:13px; font-weight:500; color:var(--muted)}
+.meal-times :checked + span {color:var(--accent); background:var(--soft); border-color:var(--accent)}
+.meal-times :checked + span small {color:inherit}
+.meal-form input:focus-visible + span {outline:2px solid var(--ink); outline-offset:3px}
+.meal-help,.venue-hint {color:var(--muted); font-size:13px; line-height:1.45; margin:10px 0 0}
+.venue-hint {align-items:flex-start;gap:6px}
+.venue-hint .icon {width:16px; height:18px}
+.meal-pair:not(:first-of-type) {margin-top:14px}
+.meal-pair label, .meal-note {display:block; min-width:0; font-size:14px; font-weight:600}
+.meal-note {margin-top:14px}
+.meal-note small {color:var(--muted);font-size:12px;font-weight:400}
+.meal-pair input,.meal-note textarea {
+  display:block; min-width:0; width:100%; margin-top:6px; padding:10px 12px;
+  color:var(--ink); font-size:16px; font-weight:400;
+  border:1px solid var(--line); background:white; border-radius:12px; min-height:48px;
+}
+.meal-pair input:is([type=time],[type=date]) {appearance:none;-webkit-appearance:none}
+.meal-pair input::-webkit-date-and-time-value {text-align:left}
+.meal-note textarea {resize:vertical}
+.meal-pair input:focus,.meal-note textarea:focus {border-color:var(--accent);outline:1px solid var(--accent);outline-offset:0}
+.meal-checkout .submit {width:100%;margin-top:20px}
+.preview-note {text-align:center; text-wrap:pretty}
+.meal-review dl {margin:14px 0; background:var(--paper); padding:12px 16px; border-radius:14px}
+.meal-review dl div {grid-template-columns:auto minmax(0,1fr); padding:5px 0; border:0; font-size:14px}
+.meal-review dt {color:var(--muted); font-weight:400}
+.meal-review dd {margin:0; text-align:right; overflow-wrap:anywhere; white-space:pre-wrap}
+.meal-review .meal-help {margin-top:14px}
+.meal-confirmation {padding-top:8px;line-height:1.55}
+.meal-confirmation p {margin:14px 0 0}
+.meal-confirmation a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+body:has(.meal-review[open]) {overflow:hidden}
+@media (max-width:920px) {
+  .meal-checkout {grid-template-columns:minmax(0,1fr);max-width:630px;gap:16px}
+}
+@media (max-width:540px) {
+  .meal-card {padding:20px 16px}
+  .meal-top h2 {font-size:23px}
+  .meal-form fieldset {margin-top:18px}
+  .meal-tabs span {font-size:14px;padding:8px 4px}
+  .meal-times span {padding:10px;font-size:13px}
+  .meal-times small {font-size:12px}
+  .meal-pair input {padding:10px 7px}
+  .meal-form fieldset:last-of-type .meal-pair {grid-template-columns:minmax(0,1fr)}
+  .meal-checkout li {padding:15px 0;gap:8px;font-size:15px}
+  .cart-total {font-size:19px;margin-top:16px}
+  .sample {font-size:10px; padding:4px 8px}
+}
+@media (max-width:370px) {
+  .meal-card {padding:17px 12px}
+  .meal-top h2 {font-size:21px}
+  .meal-tabs span {font-size:13px}
+  .meal-pair[data-schedule] {grid-template-columns:minmax(0,1fr)}
+}
+.meal-name .unsupported {color:var(--accent);font-weight:700}
+.meal-form ::placeholder {color:#766e68;opacity:1}
+.meal-form [type=number]::-webkit-inner-spin-button {appearance:none}

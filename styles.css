@@ -128,7 +128,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     var(--cover-photo) right var(--frame) / 75% auto no-repeat;
 }
 .page-cover::after { inset: auto 0 -1px; height: clamp(28px,3vw,50px); border-radius: var(--sheet-radius) var(--sheet-radius) 0 0; background: var(--paper); }
-.page-title, .results-title, .empty h2, .contact-panel h2, .order-form h2, .profile-layout h2 {
+.page-title, .results-title, .empty h2, .contact-panel h2, .meal-card h2, .profile-layout h2 {
   margin: 0;
   font-weight: 600;
   line-height: 1.1;
@@ -151,7 +151,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .page-cover:has(.profile-back) { flex-direction: column; align-items: flex-start; }
 .profile-back .icon { width: 16px; height: 16px; transform: rotate(180deg); }
 .location:hover, .profile-back:hover { text-decoration: underline; }
-:is(.profile-section,.bonus-profile,.contact-panel,.order-form,.empty) h2 { font-size: clamp(26px,2.4vw,38px); }
+:is(.profile-section,.bonus-profile,.contact-panel,.meal-card,.empty) h2 { font-size: clamp(26px,2.4vw,38px); }
 .submit {
   display: inline-flex;
   align-items: center;
@@ -280,36 +280,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 #view > .empty:first-child { margin: 0 auto; padding-top: 180px; }
 #app:not(:has(.page-cover,.cafe)) .topbar { background: #231c18; }
 
-/* Shared panels and fields */
-.cart-list, .order-form {
-  padding: clamp(18px,2.4vw,36px);
-  border-radius: var(--radius);
-  background: var(--panel);
-}
-.cart-list ul { list-style: none; padding: 0; margin: 0; }
-.cart-list li { display: flex; align-items: center; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--line); }
-.cart-list li:first-child { padding-top: 0; }
-.cart-list li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.cart-list li button { flex: none; border: 0; background: none; font-size: 24px; color: var(--muted); }
-.cart-list small { display: block; margin-top: 4px; color: var(--muted); }
-.cart-total { display: flex; justify-content: space-between; padding: 20px 0 0; font-size: 21px; }
-.order-form h2 { margin-bottom: 22px; }
-.order-form label { display: block; font-size: 14px; font-weight: 600; margin: 16px 0; }
-.order-form [hidden] { display: none !important; }
-.order-field-help, .form-note { display: block; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.5; margin: 8px 0 0; }
-.order-form :is(input,textarea) { box-sizing: border-box; display: block; width: 100%; min-width: 0; min-height: 48px; margin-top: 7px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 16px; font-weight: 400; }
-.order-form :is(input,textarea):focus { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: 0; }
-.order-form textarea { resize: vertical; }
-.order-form .submit, .modifier-form .submit { width: 100%; }
-.modes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-.modes button { min-width: 0; min-height: 48px; padding: 9px 5px; border: 1px solid var(--line); background: transparent; border-radius: 16px; font-size: 14px; line-height: 1.25; }
-.modes button.active { border-color: var(--accent); color: var(--accent); background: var(--soft); }
-@media (min-width: 921px) {
-  #view:has(> .cart-list) { display: grid; align-items: start; grid-template-columns: 1fr 1fr; column-gap: var(--space); }
-  #view:has(> .cart-list) .page-cover { grid-column: 1 / -1; }
-}
 @media (max-width: 920px) {
-  .cart-list { margin-bottom: 22px; }
   .products { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .menu-tools { grid-template-columns: minmax(0,1fr); gap: 10px; }
 }
@@ -338,8 +309,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .profile-list { margin-top: 18px; }
   .profile-list a { gap: 12px; min-height: 58px; }
   .contact-panel .submit { width: 100%; margin: 6px 0; }
-  .modes { gap: 5px; }
-  .modes button { font-size: 13px; border-radius: 12px; }
 }
 @media (max-width: 370px) {
   :root { --gutter: 14px; }
@@ -348,7 +317,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .product-card { --card-gap: 9px; }
   .product-name { font-size: 15px; }
   .counter button { width: 31px; height: 31px; }
-  .modes { grid-template-columns: 1fr; }
   .profile-list a { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
