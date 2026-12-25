@@ -260,7 +260,18 @@ document.addEventListener('click', (event) => {
   if (favorite) state.favorites = state.favorites.includes(favorite.dataset.favorite) ? state.favorites.filter((id) => id !== favorite.dataset.favorite) : [...state.favorites, favorite.dataset.favorite];
   if (category) state.category = category.dataset.category;
   if (add || minus || remove || favorite) { save(); if (location.hash === '#cart') renderCart(); else if (location.hash === '#menu') renderMenu(); else render(); }
-  if (category) renderMenu();
+  if (category) {
+    renderMenu();
+    const tools = view.querySelector('.menu-tools');
+    const title = view.querySelector('.results-title');
+    if (tools && title) {
+      window.scrollTo({
+        top: Math.max(0, window.scrollY + title.getBoundingClientRect().top - tools.offsetHeight - 12),
+        behavior: 'instant',
+      });
+    }
+    view.querySelector('.chips .active')?.focus({ preventScroll: true });
+  }
 });
 window.addEventListener('hashchange', () => {
   render();
