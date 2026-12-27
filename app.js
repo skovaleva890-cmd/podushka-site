@@ -341,7 +341,7 @@ async function loadMenu() {
   if (!response.ok) throw new Error(`iiko menu unavailable (${response.status})`);
   const catalog = await response.json();
   if (!Array.isArray(catalog.itemsGroups)) throw new Error('iiko menu has no item groups');
-  const photoOverrides = await fetch('data/menu-photo-overrides.json').then((result) => {
+  const photoOverrides = await fetch('data/menu-photo-overrides.json', { cache: 'no-store' }).then((result) => {
     if (!result.ok) throw new Error('Local menu photos unavailable');
     return result.json();
   });
