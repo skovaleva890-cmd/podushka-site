@@ -128,7 +128,7 @@ const productInfo = (product) => {
       ${nutritionRows.length ? `<div class="nutrition-grid">${nutritionRows.map(([label, value, unit]) => `<div><span>${label}</span><b>${formatValue(value)} ${unit}</b></div>`).join('')}</div>${product.nutritionBasis ? `<small class="nutrition-basis">КБЖУ указано ${esc(product.nutritionBasis)}</small>` : ''}` : ''}
       ${product.allergens ? `<p class="product-allergens"><b>Аллергены:</b> ${esc(product.allergens)}</p>` : ''}
       ${specs.length ? `<dl class="product-specs">${specs.map(({ label, value }) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
-      ${!hasInfo ? '<p class="product-info-missing">В карточке товара Tilda эта информация не указана.</p>' : ''}
+      ${!hasInfo ? '<p class="product-info-missing">Эти сведения пока не передаются внешним меню iiko.</p>' : ''}
     </div>
   </details>`;
 };
@@ -305,6 +305,7 @@ window.addEventListener('hashchange', () => {
 const catalogUrl = 'https://podushka-orders.skovaleva890.workers.dev/catalog';
 const categoryNames = {
   'Яичные блюда': 'Яйца и добавки',
+  'Спешл Осень': 'Спешл',
 };
 const categoryOrder = [
   'Спешл', 'Яйца и добавки', 'Каши и добавки', 'Завтраки', 'Закуски',
@@ -314,7 +315,7 @@ const categoryOrder = [
   'Белое вино', 'Красное вино', 'Розовое вино', 'Безалкогольное вино',
 ];
 const categoryOrderAliases = {
-  'Спешл': ['Спешл', 'Спешл Осень'],
+  'Спешл': ['Спешл'],
   'Яйца и добавки': ['Яйца и добавки', 'Яичные блюда', 'Яйца и дополнения'],
   'Каши и добавки': ['Каши и добавки', 'Каши', 'Каши и дополнения'],
   'Салаты и боулы': ['Салаты и боулы', 'Салаты и Боулы'],
@@ -340,26 +341,24 @@ async function loadMenu() {
   if (!response.ok) throw new Error(`iiko menu unavailable (${response.status})`);
   const catalog = await response.json();
   if (!Array.isArray(catalog.itemsGroups)) throw new Error('iiko menu has no item groups');
-  const [oldMenu, photoOverrides] = await Promise.all([
-    fetch('data/menu.json').then((result) => result.json()),
-    fetch('data/menu-photo-overrides.json').then((result) => result.json()),
-  ]);
-  const detailByName = new Map(oldMenu.items.map((item) => [normalize(item.name), item]));
+  const photoOverrides = await fetch('data/menu-photo-overrides.json').then((result) => {
+    if (!result.ok) throw new Error('Local menu photos unavailable');
+    return result.json();
+  });
   const photoByName = new Map((photoOverrides.items || []).map((item) => [normalize(item.name), item.image]));
   const modifierById = new Map((catalog.modifiers || []).map((item) => [item.id, item]));
   const items = catalog.itemsGroups.flatMap((group) => (group.items || []).map((item) => {
     const price = item.sizePrices?.find((size) => size.isDefault) || item.sizePrices?.[0];
     if (!item.productId || !Number.isFinite(Number(price?.price))) return null;
-    const details = detailByName.get(normalize(item.name)) || {};
     return {
-      ...details,
-      image: photoByName.get(normalize(item.name)) || details.image || '',
+      ...item,
+      image: photoByName.get(normalize(item.name)) || '',
       id: item.productId,
       name: item.name,
       price: Number(price.price),
       available: item.isAvailable !== false,
       category: categoryNames[group.name] || group.name,
-      weight: price.weight ? `${price.weight} гр` : details.weight || '',
+      weight: price.weight ? `${price.weight} гр` : item.weight ? `${item.weight} гр` : '',
       modifierGroups: (item.modifierGroups || []).filter((modifierGroup) => !modifierGroup.isHidden).map((modifierGroup) => ({
         id: modifierGroup.id || '',
         name: modifierGroup.name || 'Добавки',
