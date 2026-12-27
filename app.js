@@ -292,17 +292,7 @@ window.addEventListener('hashchange', () => {
 });
 const catalogUrl = 'https://podushka-orders.skovaleva890.workers.dev/catalog';
 const categoryNames = {
-  'Спешл Осень': 'Спешл',
-  'Яичные блюда': 'Яйца и добавки', 'Яйца и дополнения': 'Яйца и добавки',
-  'Каши': 'Каши и добавки', 'Каши и дополнения': 'Каши и добавки',
-  'Салаты и Боулы': 'Салаты и боулы', 'Горячие блюда': 'Горячее',
-  'Чаи классические': 'Чай', 'Вино розовое': 'Розовое вино',
-  'Вино игристое': 'Игристое вино', 'Вино красное': 'Красное вино',
-  'Вино белое': 'Белое вино', 'Вино безалкогольное': 'Безалкогольное вино',
-  'Чайные коктейли': 'Авторский чай', 'Фреши': 'Фреш',
-  'Протеиновые коктейли': 'Протеиновые напитки',
-  'Авторские коктейли': 'Коктейли', 'Классические коктейли': 'Коктейли',
-  'Коктейли безалкогольные': 'Коктейли',
+  'Яичные блюда': 'Яйца и добавки',
 };
 const categoryOrder = [
   'Спешл', 'Яйца и добавки', 'Каши и добавки', 'Завтраки', 'Закуски',
@@ -311,12 +301,27 @@ const categoryOrder = [
   'Милкшейки', 'Протеиновые напитки', 'Коктейли', 'Игристое вино',
   'Белое вино', 'Красное вино', 'Розовое вино', 'Безалкогольное вино',
 ];
-function categoryForItem(groupName, name, details) {
-  const detailCategory = categoryNames[details.category] || details.category;
-  if (detailCategory === 'Яйца и добавки' || detailCategory === 'Каши и добавки') return detailCategory;
-  if (/яичн|омлет|скрэмбл/i.test(name)) return 'Яйца и добавки';
-  if (/каша|каши|овсянк|гречнев(?:ая|ую) каш|рисов(?:ая|ую) каш/i.test(name)) return 'Каши и добавки';
-  return categoryNames[groupName] || groupName;
+const categoryOrderAliases = {
+  'Спешл': ['Спешл', 'Спешл Осень'],
+  'Яйца и добавки': ['Яйца и добавки', 'Яичные блюда', 'Яйца и дополнения'],
+  'Каши и добавки': ['Каши и добавки', 'Каши', 'Каши и дополнения'],
+  'Салаты и боулы': ['Салаты и боулы', 'Салаты и Боулы'],
+  'Горячее': ['Горячее', 'Горячие блюда'],
+  'Чай': ['Чай', 'Чаи классические'],
+  'Авторский чай': ['Авторский чай', 'Чайные коктейли'],
+  'Фреш': ['Фреш', 'Фреши'],
+  'Протеиновые напитки': ['Протеиновые напитки', 'Протеиновые коктейли'],
+  'Коктейли': ['Коктейли', 'Авторские коктейли', 'Классические коктейли', 'Коктейли безалкогольные'],
+  'Игристое вино': ['Игристое вино', 'Вино игристое'],
+  'Белое вино': ['Белое вино', 'Вино белое'],
+  'Красное вино': ['Красное вино', 'Вино красное'],
+  'Розовое вино': ['Розовое вино', 'Вино розовое'],
+  'Безалкогольное вино': ['Безалкогольное вино', 'Вино безалкогольное'],
+};
+const categoryRank = new Map(categoryOrder.flatMap((name, index) =>
+  (categoryOrderAliases[name] || [name]).map((alias) => [alias.toLocaleLowerCase('ru'), index])));
+function categoryRankFor(name) {
+  return categoryRank.get(name.toLocaleLowerCase('ru')) ?? categoryOrder.length;
 }
 async function loadMenu() {
   const response = await fetch(catalogUrl, { headers: { accept: 'application/json' } });
@@ -335,7 +340,7 @@ async function loadMenu() {
       id: item.productId,
       name: item.name,
       price: Number(price.price),
-      category: categoryForItem(group.name, item.name, details),
+      category: categoryNames[group.name] || group.name,
       weight: price.weight ? `${price.weight} гр` : details.weight || '',
       modifierGroups: (item.modifierGroups || []).filter((modifierGroup) => !modifierGroup.isHidden).map((modifierGroup) => ({
         id: modifierGroup.id || '',
@@ -351,8 +356,9 @@ async function loadMenu() {
     };
   })).filter(Boolean);
   if (!items.length) throw new Error('iiko menu is empty');
-  const visibleItems = items.filter((item) => categoryOrder.includes(item.category));
-  return { categories: categoryOrder.filter((category) => visibleItems.some((item) => item.category === category)), items: visibleItems };
+  const categories = [...new Set(items.map((item) => item.category))].sort((a, b) =>
+    categoryRankFor(a) - categoryRankFor(b) || a.localeCompare(b, 'ru'));
+  return { categories, items };
 }
 loadMenu().then((menu) => {
   state.menu = menu;
