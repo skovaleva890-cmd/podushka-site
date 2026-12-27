@@ -201,9 +201,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .chips button.active { border-color: var(--accent); color: #fff; background: var(--accent); }
 .results-title { font-size: clamp(26px,2.4vw,36px); margin: var(--space) 0 22px; }
 .results-title em { vertical-align: super; font: 700 13px Mulish, Arial, sans-serif; color: var(--accent); letter-spacing: 0; }
-.products { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,2vw,28px); }
+.products { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(14px,2vw,28px); }
 .product-card { background: var(--panel); border-radius: var(--radius); display: flex; flex-direction: column; min-width: 0; padding: 0 var(--card-gap) var(--card-gap); --card-gap: clamp(16px,1.5vw,24px); }
-.product-image-wrap { position: relative; margin-inline: calc(-1 * var(--card-gap)); aspect-ratio: 1.45; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: #fff; }
+.product-image-wrap { position: relative; margin-inline: calc(-1 * var(--card-gap)); aspect-ratio: .82; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: #fff; }
 .product-image-wrap img, .product-placeholder { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #fff; }
 .product-placeholder { display: grid; place-items: center; padding: 10px; text-align: center; color: var(--muted); }
 .favorite { position: absolute; top: 12px; right: 12px; border: 0; border-radius: 50%; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; background: #fffffff0; }
@@ -310,7 +310,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 #app:not(:has(.page-cover,.cafe)) .topbar { background: #231c18; }
 
 @media (max-width: 920px) {
-  .products { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .products { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .menu-tools { grid-template-columns: minmax(0,1fr); gap: 10px; }
 }
 @media (max-width: 740px) {
@@ -325,7 +325,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .results-title { margin: 20px 0 16px; }
   .products { gap: 14px 10px; }
   .product-card { --card-gap: 12px; }
-  .product-image-wrap { aspect-ratio: 1; }
+  .product-image-wrap { aspect-ratio: .88; }
   .favorite { top: 7px; right: 7px; width: 35px; height: 35px; }
   .favorite .icon { width: 19px; }
   .product-name { font-size: 16px; }
