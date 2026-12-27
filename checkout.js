@@ -8,7 +8,7 @@ const mealCategories = new Set([
 ]);
 const seasonalFood = new Set(['654274471653', '765233109533', '840630366563', '608884940513', '514254327443', '161958372323']);
 const supported = item => mealCategories.has(item.category) || seasonalFood.has(item.id);
-const mealOnly = rows => rows.length && rows.every(({product, modifiers}) => supported(product) && modifiers.every(supported));
+const mealOnly = rows => rows.length && rows.every(({product}) => supported(product));
 
 const venues = {
   pickup: ['Самовывоз', 'Забрать в «Подушке» · Депутатская, 74Б, 2 этаж'],
@@ -52,7 +52,7 @@ export function mealCheckout({view, rows, esc, money, icon, change}) {
     return `<li>
       <div class="meal-name">${title}${extras ? `<small>+ ${extras}</small>` : ''}
       <small>${quantity} × ${money(unitPrice)}</small>
-      ${!supported(product) || !modifiers.every(supported) ? '<small class="unsupported">Недоступно для заявки</small>' : ''}</div>
+      ${!supported(product) ? '<small class="unsupported">Недоступно для заявки</small>' : ''}</div>
       <strong>${money(unitPrice * quantity)}</strong>
       ${review ? '' : `<div class="meal-controls" data-line="${esc(key)}">
         ${allowed ? `<button type="button" data-delta="-1" aria-label="Уменьшить количество для ${title}" ${quantity===1?'disabled':''}>−</button>

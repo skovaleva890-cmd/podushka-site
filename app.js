@@ -54,7 +54,8 @@ const cartItems = () => Object.entries(state.cart)
     if (key.startsWith('cfg:')) {
       const [, baseId, modifierIds = ''] = key.split(':');
       const product = state.menu.items.find((item) => item.id === baseId);
-      const modifiers = modifierIds ? modifierIds.split(',').map((id) => state.menu.items.find((item) => item.id === id)).filter(Boolean) : [];
+      const selected = new Set(modifierIds ? modifierIds.split(',') : []);
+      const modifiers = (product?.modifierGroups || []).flatMap((group) => group.options.filter((item) => selected.has(item.id)).map((item) => ({ ...item, groupId: group.id, groupName: group.name })));
       return { key, product, modifiers, quantity, unitPrice: (product?.price || 0) + modifiers.reduce((sum, item) => sum + item.price, 0) };
     }
     const product = state.menu.items.find((item) => item.id === key);
@@ -67,10 +68,7 @@ const updateCartBadge = () => {
   cartCount.textContent = count;
 };
 const modifiersFor = (product) => {
-  const general = state.menu.items.filter((item) => item.addonGroup === product.configGroup && !item.modifierFor?.length);
-  const targeted = state.menu.items.filter((item) => item.modifierFor?.includes(product.id));
-  const targetedNames = new Set(targeted.map((item) => normalize(item.optionLabel || item.name)));
-  return [...general.filter((item) => !targetedNames.has(normalize(item.name))), ...targeted];
+  return product.modifierGroups || [];
 };
 function updateModifierTotal(product) {
   const extras = [...modifierDialog.querySelectorAll('[data-modifier-option]:checked')]
@@ -81,13 +79,27 @@ function updateModifierTotal(product) {
 function openModifierDialog(productId) {
   const product = state.menu.items.find((item) => item.id === productId);
   if (!product) return;
-  const modifiers = modifiersFor(product);
-  const modifierRows = modifiers.map((item) => `<label class="modifier-option"><input type="checkbox" data-modifier-option value="${esc(item.id)}" data-price="${Number(item.price)}"><span class="modifier-copy"><b>${esc(item.optionLabel || item.name)}</b>${item.weight ? `<small>${esc(item.weight)}</small>` : ''}</span><strong>+${money(item.price)}</strong></label>`).join('');
-  modifierDialog.innerHTML = `<form class="modifier-form"><button class="modifier-close" type="button" data-close-config aria-label="Закрыть">×</button><p class="modifier-eyebrow">Настройте блюдо</p><h2 id="modifier-title">${esc(product.name)}</h2><p class="modifier-intro">Выберите добавки. Можно оставить блюдо без изменений.</p><div class="modifier-list">${modifierRows || '<p class="modifier-empty">Дополнительных опций пока нет.</p>'}</div><div class="modifier-footer"><span>Основа: ${money(product.price)}</span><button class="submit" type="button" data-confirm-config>Добавить в корзину · ${money(product.price)}</button></div></form>`;
+  const groups = modifiersFor(product);
+  const modifierRows = groups.map((group, index) => {
+    const min = Number(group.restrictions?.minQuantity || 0);
+    const max = Number(group.restrictions?.maxQuantity || group.options.length || 99);
+    const inputType = max === 1 ? 'radio' : 'checkbox';
+    return `<fieldset class="modifier-group"><legend>${esc(group.name)}${min ? ' · выберите' : ''}</legend>${group.options.map((item) => `<label class="modifier-option"><input type="${inputType}" name="modifier-group-${index}" data-modifier-option data-group="${esc(group.id || index)}" value="${esc(item.id)}" data-price="${Number(item.price)}"><span class="modifier-copy"><b>${esc(item.name)}</b>${item.weight ? `<small>${esc(item.weight)}</small>` : ''}</span><strong>${item.price ? `+${money(item.price)}` : 'Без доплаты'}</strong></label>`).join('')}</fieldset>`;
+  }).join('');
+  modifierDialog.innerHTML = `<form class="modifier-form"><button class="modifier-close" type="button" data-close-config aria-label="Закрыть">×</button><p class="modifier-eyebrow">Настройте блюдо</p><h2 id="modifier-title">${esc(product.name)}</h2><p class="modifier-intro">Выберите добавки из меню iiko.</p><div class="modifier-list">${modifierRows || '<p class="modifier-empty">Для этого блюда добавок нет.</p>'}</div><div class="modifier-footer"><span>Основа: ${money(product.price)}</span><button class="submit" type="button" data-confirm-config>Добавить в корзину · ${money(product.price)}</button></div></form>`;
   modifierDialog.showModal();
   modifierDialog.querySelectorAll('[data-modifier-option]').forEach((input) => input.addEventListener('change', () => updateModifierTotal(product)));
   modifierDialog.querySelector('[data-close-config]').addEventListener('click', () => modifierDialog.close());
   modifierDialog.querySelector('[data-confirm-config]').addEventListener('click', () => {
+    for (const [index, group] of groups.entries()) {
+      const selectedCount = modifierDialog.querySelectorAll(`[name="modifier-group-${index}"]:checked`).length;
+      const min = Number(group.restrictions?.minQuantity || 0);
+      const max = Number(group.restrictions?.maxQuantity || 99);
+      if (selectedCount < min || selectedCount > max) {
+        modifierDialog.querySelector(`[name="modifier-group-${index}"]`)?.focus();
+        return;
+      }
+    }
     const selected = [...modifierDialog.querySelectorAll('[data-modifier-option]:checked')].map((input) => input.value);
     const key = configKey(product.id, selected);
     state.cart[key] = Math.min(99, (state.cart[key] || 0) + 1);
@@ -122,6 +134,7 @@ const productInfo = (product) => {
 };
 const productCard = (product) => {
   const quantity = state.cart[product.id] || 0;
+  const configurable = Boolean(product.modifierGroups?.some((group) => group.options?.length));
   const favorite = state.favorites.includes(product.id);
   return `<article class="product-card">
     <div class="product-image-wrap">
@@ -130,8 +143,8 @@ const productCard = (product) => {
     </div>
     <h3 class="product-name">${esc(product.name)}</h3>
     ${productInfo(product)}
-    <div class="product-foot ${product.configGroup ? 'has-config' : ''}"><strong>${money(product.price)}</strong>
-      ${product.configGroup ? `<button class="add configure" data-configure="${esc(product.id)}">Выбрать добавки</button>` : quantity ? `<div class="counter"><button data-minus="${esc(product.id)}" aria-label="Уменьшить количество: ${esc(product.name)}">−</button><span>${quantity}</span><button data-add="${esc(product.id)}" aria-label="Увеличить количество: ${esc(product.name)}">+</button></div>` : `<button class="add" data-add="${esc(product.id)}" aria-label="Добавить">+</button>`}
+    <div class="product-foot ${configurable ? 'has-config' : ''}"><strong>${money(product.price)}</strong>
+      ${configurable ? `<button class="add configure" data-configure="${esc(product.id)}">Выбрать добавки</button>` : quantity ? `<div class="counter"><button data-minus="${esc(product.id)}" aria-label="Уменьшить количество: ${esc(product.name)}">−</button><span>${quantity}</span><button data-add="${esc(product.id)}" aria-label="Увеличить количество: ${esc(product.name)}">+</button></div>` : `<button class="add" data-add="${esc(product.id)}" aria-label="Добавить">+</button>`}
     </div>
   </article>`;
 };
@@ -197,7 +210,7 @@ function renderProfile() {
     <div class="profile-layout">
       <section class="bonus-profile">
         <h2>Бонусная карта</h2>
-        <p>Войдите по номеру телефона. Код придёт в Telegram. После входа здесь появятся баланс и QR-код «БонусПлюс».</p>
+        <p>Войдите в БонусПлюс по номеру телефона. После входа здесь появятся баланс и QR-код вашей карты.</p>
         <div class="bonus-mount"></div>
       </section>
       <section class="profile-section">
@@ -277,4 +290,63 @@ window.addEventListener('hashchange', () => {
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
 });
-fetch('data/menu.json').then((response) => response.json()).then((menu) => { state.menu = menu; render(); }).catch(() => { view.innerHTML = '<div class="empty"><h2>Не удалось загрузить меню</h2><p>Проверьте, что сайт открыт через локальный сервер.</p></div>'; });
+const catalogUrl = 'https://podushka-orders.skovaleva890.workers.dev/catalog';
+const categoryNames = {
+  'Салаты и Боулы': 'Салаты и боулы', 'Горячие блюда': 'Горячее',
+  'Чаи классические': 'Чай', 'Вино розовое': 'Розовое вино',
+  'Вино игристое': 'Игристое вино', 'Вино красное': 'Красное вино',
+  'Вино белое': 'Белое вино', 'Вино безалкогольное': 'Безалкогольное вино',
+  'Авторские коктейли': 'Коктейли',
+};
+async function loadMenu() {
+  const response = await fetch(catalogUrl, { headers: { accept: 'application/json' } });
+  if (!response.ok) throw new Error(`iiko menu unavailable (${response.status})`);
+  const catalog = await response.json();
+  if (!Array.isArray(catalog.itemsGroups)) throw new Error('iiko menu has no item groups');
+  const oldMenu = await fetch('data/menu.json').then((result) => result.json());
+  const detailByName = new Map(oldMenu.items.map((item) => [normalize(item.name), item]));
+  const modifierById = new Map((catalog.modifiers || []).map((item) => [item.id, item]));
+  const items = catalog.itemsGroups.flatMap((group) => (group.items || []).map((item) => {
+    const price = item.sizePrices?.find((size) => size.isDefault) || item.sizePrices?.[0];
+    if (!item.productId || !Number.isFinite(Number(price?.price))) return null;
+    const details = detailByName.get(normalize(item.name)) || {};
+    return {
+      ...details,
+      id: item.productId,
+      name: item.name,
+      price: Number(price.price),
+      category: categoryNames[group.name] || group.name,
+      weight: price.weight ? `${price.weight} гр` : details.weight || '',
+      modifierGroups: (item.modifierGroups || []).filter((modifierGroup) => !modifierGroup.isHidden).map((modifierGroup) => ({
+        id: modifierGroup.id || '',
+        name: modifierGroup.name || 'Добавки',
+        restrictions: modifierGroup.restrictions || {},
+        options: (modifierGroup.items || []).filter((option) => !option.isHidden).map((option) => modifierById.get(option.id)).filter((modifier) => modifier && !modifier.isHidden).map((modifier) => ({
+          id: modifier.id,
+          name: modifier.name,
+          price: Number(modifier.sizePrices?.find((size) => size.isDefault)?.price ?? modifier.sizePrices?.[0]?.price ?? 0),
+          weight: modifier.weight ? `${modifier.weight} г` : '',
+        })),
+      })).filter((modifierGroup) => modifierGroup.options.length),
+    };
+  })).filter(Boolean);
+  if (!items.length) throw new Error('iiko menu is empty');
+  return { categories: [...new Set(items.map((item) => item.category))], items };
+}
+loadMenu().then((menu) => {
+  state.menu = menu;
+  const available = new Set(menu.items.map((item) => item.id));
+  state.cart = Object.fromEntries(Object.entries(state.cart).filter(([key]) => {
+    if (!key.startsWith('cfg:')) return available.has(key);
+    const [, baseId, modifierIds = ''] = key.split(':');
+    const product = menu.items.find((item) => item.id === baseId);
+    const allowedModifiers = new Set((product?.modifierGroups || []).flatMap((group) => group.options.map((item) => item.id)));
+    return available.has(baseId) && (!modifierIds || modifierIds.split(',').every((id) => allowedModifiers.has(id)));
+  }));
+  state.favorites = state.favorites.filter((id) => available.has(id));
+  save();
+  render();
+}).catch((error) => {
+  console.error('Unable to load current iiko menu', error);
+  view.innerHTML = '<div class="empty"><h2>Не удалось загрузить меню</h2><p>Меню iiko временно недоступно. Попробуйте обновить страницу или позвоните в кафе.</p></div>';
+});
