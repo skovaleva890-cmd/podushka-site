@@ -1,108 +1,188 @@
 {
   "items": [
     {
+      "name": "Шакшука с моцареллой и питой",
+      "image": "assets/menu/613459945381-cutout.png"
+    },
+    {
+      "name": "Оливье с цыплёнком и маринованными креветками",
+      "image": "assets/menu/914903536211-cutout.png"
+    },
+    {
+      "name": "Нисуаз с креветками, картофелем и перепелиным яйцом",
+      "image": "assets/menu/801664650221-cutout.png"
+    },
+    {
+      "name": "Форель и морковно-лимонный винегрет",
+      "image": "assets/menu/296427515261-cutout.png"
+    },
+    {
+      "name": "Очень зелёный салат",
+      "image": "assets/menu/379832975581-cutout.png"
+    },
+    {
+      "name": "Ростбиф с коулслоу",
+      "image": "assets/menu/526855644671-cutout.png"
+    },
+    {
+      "name": "Цезарь с курицей",
+      "image": "assets/menu/372685592221-cutout.png"
+    },
+    {
       "name": "Котлеты из форели с птитимом и песто",
-      "image": "assets/menu/999421689321.jpg"
+      "image": "assets/menu/999421689321-cutout.png"
     },
     {
       "name": "Фильтр кофе",
-      "image": "assets/menu/310195317781.jpg"
+      "image": "assets/menu/310195317781-cutout.png"
     },
     {
       "name": "Половинка фильтр кофе",
-      "image": "assets/menu/164472253121.jpg"
+      "image": "assets/menu/310195317781-cutout.png"
     },
     {
       "name": "Эрл грей",
-      "image": "assets/menu/328975140081.jpg"
+      "image": "assets/menu/328975140081-cutout.png"
     },
     {
       "name": "Черный чай с барбарисом",
-      "image": "assets/menu/295007556901.jpg"
+      "image": "assets/menu/295007556901-cutout.png"
     },
     {
       "name": "Молочный улун",
-      "image": "assets/menu/781587706191.jpg"
+      "image": "assets/menu/781587706191-cutout.png"
     },
     {
       "name": "Зеленый с жасмином",
-      "image": "assets/menu/440087494031.jpg"
+      "image": "assets/menu/440087494031-cutout.png"
     },
     {
       "name": "Зеленый персик-айва",
-      "image": "assets/menu/932747780971.jpg"
+      "image": "assets/menu/932747780971-cutout.png"
     },
     {
       "name": "Маракуйя-Мята",
-      "image": "assets/menu/954311634031.jpg"
+      "image": "assets/menu/954311634031-cutout.png"
+    },
+    {
+      "name": "Легкий капустный салат с лаймовой заправкой",
+      "image": "assets/menu/255719849502-cutout.png"
     },
     {
       "name": "Красное яблоко-вишня",
-      "image": "assets/menu/541917542032.jpg"
+      "image": "assets/menu/541917542032-cutout.png"
+    },
+    {
+      "name": "Банановый белый русский",
+      "image": "assets/menu/967518515602-cutout.png"
+    },
+    {
+      "name": "Винегрет с печёной свеклой и малосольным сигом",
+      "image": "assets/menu/117694557952-cutout.png"
+    },
+    {
+      "name": "Боул с зеленой гречкой, курицей и ореховым соусом",
+      "image": "assets/menu/553475674942-cutout.png"
+    },
+    {
+      "name": "Боул с форелью, авокадо и кремовым понзу",
+      "image": "assets/menu/708153293662-cutout.png"
+    },
+    {
+      "name": "Классический милкшейк",
+      "image": "assets/menu/855242922082-cutout.png"
+    },
+    {
+      "name": "Клубничный милкшейк",
+      "image": "assets/menu/564911339002-cutout.png"
     },
     {
       "name": "Банановый милкшейк",
-      "image": "assets/menu/253858357222.jpg"
+      "image": "assets/menu/253858357222-cutout.png"
     },
     {
       "name": "Лимонад Тропический",
-      "image": "assets/menu/900678779052.jpg"
+      "image": "assets/menu/900678779052-cutout.png"
     },
     {
       "name": "Паштет из куриной грудки с имбирной вишней",
-      "image": "assets/menu/654331882182.jpg"
+      "image": "assets/menu/654331882182-cutout.png"
+    },
+    {
+      "name": "Салат с кальмаром и томатами",
+      "image": "assets/menu/648267157022-cutout.png"
     },
     {
       "name": "Травяной",
-      "image": "assets/menu/492521379132.jpg"
+      "image": "assets/menu/492521379132-cutout.png"
+    },
+    {
+      "name": "Батат фри с чесночным айоли, трюфелем и пармезаном",
+      "image": "assets/menu/654274471653-cutout.png"
+    },
+    {
+      "name": "Тыквенный суп карри с медовой форелью",
+      "image": "assets/menu/765233109533-cutout.png"
+    },
+    {
+      "name": "Сливовый пирог с соленой карамелью и грецким орехом",
+      "image": "assets/menu/840630366563-cutout.png"
     },
     {
       "name": "Чай \"Медовый\" с юдзу и имберем",
-      "image": "assets/menu/608884940513.jpg"
+      "image": "assets/menu/608884940513-cutout.png"
+    },
+    {
+      "name": "Тыквенный какао с пломбирными сливками",
+      "image": "assets/menu/514254327443-cutout.png"
     },
     {
       "name": "Эспрессо-тоник \"Масала\"",
-      "image": "assets/menu/161958372323.jpg"
+      "image": "assets/menu/161958372323-cutout.png"
+    },
+    {
+      "name": "Коктейль \"Пенициллин Мексиканский\"",
+      "image": "assets/menu/387640435613-cutout.png"
     },
     {
       "name": "Белковый омлет с овощами и куриной грудкой",
-      "image": "assets/menu/496462539873.jpg"
+      "image": "assets/menu/496462539873-cutout.png"
     },
     {
       "name": "Датский завтрак с пастрами из индейки",
-      "image": "assets/menu/478463111103.jpg"
+      "image": "assets/menu/478463111103-cutout.png"
     },
     {
       "name": "Овсяная каша с говядиной и демиглясом",
-      "image": "assets/menu/140887207183.jpg"
+      "image": "assets/menu/140887207183-cutout.png"
     },
     {
       "name": "Хумус с яйцом, печеным перцем и ореховым соусом",
-      "image": "assets/menu/450111887263.jpg"
+      "image": "assets/menu/450111887263-cutout.png"
     },
     {
       "name": "Зеленая гречка с грибным конфитюром и пармезаном",
-      "image": "assets/menu/774672625713.png"
+      "image": "assets/menu/774672625713-cutout.png"
     },
     {
       "name": "Сэндвич с тунцом и томатами",
-      "image": "assets/menu/603802781523.jpg"
+      "image": "assets/menu/603802781523-cutout.png"
     },
     {
       "name": "Блины фаршированные говядиной и грибами",
-      "image": "assets/menu/571390703173.jpg"
+      "image": "assets/menu/571390703173-cutout.png"
     },
     {
       "name": "Вареники с картофелем и хрустящим беконом",
-      "image": "assets/menu/243222135793.jpg"
+      "image": "assets/menu/243222135793-cutout.png"
     },
     {
       "name": "Французский тост с бананом и карамелью",
-      "image": "assets/menu/498796329673.jpg"
+      "image": "assets/menu/498796329673-cutout.png"
     },
     {
       "name": "Вареники с творогом и ягодным вареньем",
-      "image": "assets/menu/849571189113.jpg"
+      "image": "assets/menu/849571189113-cutout.png"
     }
   ]
 }
