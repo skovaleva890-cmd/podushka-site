@@ -292,12 +292,32 @@ window.addEventListener('hashchange', () => {
 });
 const catalogUrl = 'https://podushka-orders.skovaleva890.workers.dev/catalog';
 const categoryNames = {
+  'Спешл Осень': 'Спешл',
+  'Яичные блюда': 'Яйца и добавки', 'Яйца и дополнения': 'Яйца и добавки',
+  'Каши': 'Каши и добавки', 'Каши и дополнения': 'Каши и добавки',
   'Салаты и Боулы': 'Салаты и боулы', 'Горячие блюда': 'Горячее',
   'Чаи классические': 'Чай', 'Вино розовое': 'Розовое вино',
   'Вино игристое': 'Игристое вино', 'Вино красное': 'Красное вино',
   'Вино белое': 'Белое вино', 'Вино безалкогольное': 'Безалкогольное вино',
-  'Авторские коктейли': 'Коктейли',
+  'Чайные коктейли': 'Авторский чай', 'Фреши': 'Фреш',
+  'Протеиновые коктейли': 'Протеиновые напитки',
+  'Авторские коктейли': 'Коктейли', 'Классические коктейли': 'Коктейли',
+  'Коктейли безалкогольные': 'Коктейли',
 };
+const categoryOrder = [
+  'Спешл', 'Яйца и добавки', 'Каши и добавки', 'Завтраки', 'Закуски',
+  'Салаты и боулы', 'Супы', 'Горячее', 'Паста', 'Фастфуд', 'Десерты',
+  'Кофе', 'Чай', 'Авторский чай', 'Фреш', 'Смузи', 'Лимонады',
+  'Милкшейки', 'Протеиновые напитки', 'Коктейли', 'Игристое вино',
+  'Белое вино', 'Красное вино', 'Розовое вино', 'Безалкогольное вино',
+];
+function categoryForItem(groupName, name, details) {
+  const detailCategory = categoryNames[details.category] || details.category;
+  if (detailCategory === 'Яйца и добавки' || detailCategory === 'Каши и добавки') return detailCategory;
+  if (/яичн|омлет|скрэмбл/i.test(name)) return 'Яйца и добавки';
+  if (/каша|каши|овсянк|гречнев(?:ая|ую) каш|рисов(?:ая|ую) каш/i.test(name)) return 'Каши и добавки';
+  return categoryNames[groupName] || groupName;
+}
 async function loadMenu() {
   const response = await fetch(catalogUrl, { headers: { accept: 'application/json' } });
   if (!response.ok) throw new Error(`iiko menu unavailable (${response.status})`);
@@ -315,7 +335,7 @@ async function loadMenu() {
       id: item.productId,
       name: item.name,
       price: Number(price.price),
-      category: categoryNames[group.name] || group.name,
+      category: categoryForItem(group.name, item.name, details),
       weight: price.weight ? `${price.weight} гр` : details.weight || '',
       modifierGroups: (item.modifierGroups || []).filter((modifierGroup) => !modifierGroup.isHidden).map((modifierGroup) => ({
         id: modifierGroup.id || '',
@@ -331,7 +351,8 @@ async function loadMenu() {
     };
   })).filter(Boolean);
   if (!items.length) throw new Error('iiko menu is empty');
-  return { categories: [...new Set(items.map((item) => item.category))], items };
+  const visibleItems = items.filter((item) => categoryOrder.includes(item.category));
+  return { categories: categoryOrder.filter((category) => visibleItems.some((item) => item.category === category)), items: visibleItems };
 }
 loadMenu().then((menu) => {
   state.menu = menu;
