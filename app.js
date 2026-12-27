@@ -334,7 +334,7 @@ const categoryOrderAliases = {
 const categoryRank = new Map(categoryOrder.flatMap((name, index) =>
   (categoryOrderAliases[name] || [name]).map((alias) => [alias.toLocaleLowerCase('ru'), index])));
 function categoryRankFor(name) {
-  return categoryRank.get(name.toLocaleLowerCase('ru')) ?? categoryOrder.length;
+  return categoryRank.get(String(name).trim().toLocaleLowerCase('ru')) ?? categoryOrder.length;
 }
 async function loadMenu() {
   const response = await fetch(catalogUrl, { headers: { accept: 'application/json' } });
@@ -357,7 +357,7 @@ async function loadMenu() {
       name: item.name,
       price: Number(price.price),
       available: item.isAvailable !== false,
-      category: categoryNames[group.name] || group.name,
+      category: categoryNames[String(group.name || '').trim()] || String(group.name || '').trim(),
       weight: price.weight ? `${price.weight} гр` : item.weight ? `${item.weight} гр` : '',
       modifierGroups: (item.modifierGroups || []).filter((modifierGroup) => !modifierGroup.isHidden).map((modifierGroup) => ({
         id: modifierGroup.id || '',
