@@ -26,6 +26,11 @@ const local = ms => {
   return [`${year}-${month}-${day}`, `${hour}:${minute}`];
 };
 const first = '09:00', last = '23:00';
+const closedMessage = 'Сейчас кафе закрыто. Заказы принимаем с 08:30 до 23:00 по Иркутску.';
+const ordersOpen = (now = Date.now()) => {
+  const [, time] = local(now);
+  return time >= '08:30' && time < '23:00';
+};
 export function earliest(now = Date.now()) {
   const [today] = local(now);
   const step = 5 * 60000;
@@ -102,7 +107,8 @@ export function mealCheckout({view, rows, esc, money, icon, change}) {
           <textarea name="comment" rows="2" maxlength="500" placeholder="Например, соус отдельно"></textarea>
         </label>
       </fieldset>
-      <button type="submit" class="submit">Проверить заявку · ${total}</button>
+      <p class="meal-help" role="status" data-opening-hours hidden>${closedMessage}</p>
+      <button type="submit" class="submit" data-review-order>Проверить заявку · ${total}</button>
     </form>
     <dialog class="modifier-dialog meal-review" aria-labelledby="review-title"></dialog>`}`;
   view.append(panel);
@@ -129,6 +135,14 @@ export function mealCheckout({view, rows, esc, money, icon, change}) {
     form.querySelector('[data-seating]').hidden = field('guests').disabled = mode === 'pickup';
   }
   const date = field('date'), time = field('time');
+  const openingHours = form.querySelector('[data-opening-hours]');
+  const reviewButton = form.querySelector('[data-review-order]');
+  function refreshOpeningHours() {
+    const open = ordersOpen();
+    openingHours.hidden = open;
+    reviewButton.disabled = !open;
+    return open;
+  }
   function refreshTime() {
     const next = earliest();
     const soon = field('timing').value === 'soon';
@@ -149,6 +163,13 @@ export function mealCheckout({view, rows, esc, money, icon, change}) {
   }
   refreshMode();
   refreshTime();
+  refreshOpeningHours();
+  const openingHoursTimer = window.setInterval(() => {
+    if (!form.isConnected) window.clearInterval(openingHoursTimer);
+    else refreshOpeningHours();
+  }, 30_000);
+  const stopOpeningHoursTimer = () => window.clearInterval(openingHoursTimer);
+  window.addEventListener('hashchange', stopOpeningHoursTimer, {once:true});
   function remember(event) {
     const el = event.target;
     if (!el.name) return;
@@ -165,6 +186,7 @@ export function mealCheckout({view, rows, esc, money, icon, change}) {
   form.noValidate = true;
   form.addEventListener('submit', event => {
     event.preventDefault();
+    if (!refreshOpeningHours()) return;
     const slot = refreshTime();
     const mode = field('mode').value;
     const guest = field('name').value.trim(), phone = field('phone').value.trim();
@@ -191,6 +213,11 @@ export function mealCheckout({view, rows, esc, money, icon, change}) {
     dialog.querySelector('[data-send-order]').onclick = async () => {
       const button = dialog.querySelector('[data-send-order]');
       const status = dialog.querySelector('[data-send-status]');
+      if (!refreshOpeningHours()) {
+        status.textContent = closedMessage;
+        button.disabled = true;
+        return;
+      }
       button.disabled = true;
       status.textContent = 'Отправляем заявку…';
       const payload = {

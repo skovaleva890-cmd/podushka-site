@@ -1,4 +1,4 @@
-import { mealCheckout } from './checkout.js?v=meal3';
+import { mealCheckout } from './checkout.js?v=meal4';
 import { cafeHeader, cafeHours, map, showCafe } from './home.js?v=home-gallery-5';
 
 document.querySelector('.topbar').innerHTML = cafeHeader();

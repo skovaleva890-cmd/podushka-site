@@ -520,6 +520,16 @@ function validPhone(value) {
   return /^\+?[\d\s()\-]{10,26}$/.test(value) && value.replace(/\D/g, "").length >= 10;
 }
 
+function ordersOpen(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Irkutsk", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(now);
+  const hour = Number(parts.find(part => part.type === "hour")?.value);
+  const minute = Number(parts.find(part => part.type === "minute")?.value);
+  const minutes = hour * 60 + minute;
+  return minutes >= 8 * 60 + 30 && minutes < 23 * 60;
+}
+
 function formatWhen(order) {
   const slot = order.slot || {};
   if (slot.timing === "soon") return "Как можно скорее";
@@ -794,6 +804,9 @@ export default {
     }
     if (request.method !== "POST" || new URL(request.url).pathname !== "/orders") {
       return response({ error: "Not found" }, 404, cors);
+    }
+    if (!ordersOpen()) {
+      return response({ error: "Сейчас кафе закрыто. Заказы принимаем с 08:30 до 23:00 по Иркутску." }, 409, cors);
     }
     let order, items;
     try { ({ order, items } = await normalizeOrder(await request.json(), env)); }
