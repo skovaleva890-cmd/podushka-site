@@ -346,13 +346,14 @@ async function loadMenu() {
     return result.json();
   });
   const photoByName = new Map((photoOverrides.items || []).map((item) => [normalize(item.name), item.image]));
+  const photoByProductId = new Map((photoOverrides.items || []).filter((item) => item.productId).map((item) => [item.productId, item.image]));
   const modifierById = new Map((catalog.modifiers || []).map((item) => [item.id, item]));
   const items = catalog.itemsGroups.flatMap((group) => (group.items || []).map((item) => {
     const price = item.sizePrices?.find((size) => size.isDefault) || item.sizePrices?.[0];
     if (!item.productId || !Number.isFinite(Number(price?.price))) return null;
     return {
       ...item,
-      image: photoByName.get(normalize(item.name)) || '',
+      image: photoByProductId.get(item.productId) || photoByName.get(normalize(item.name)) || '',
       id: item.productId,
       name: item.name,
       price: Number(price.price),
