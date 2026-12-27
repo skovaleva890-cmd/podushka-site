@@ -340,8 +340,12 @@ async function loadMenu() {
   if (!response.ok) throw new Error(`iiko menu unavailable (${response.status})`);
   const catalog = await response.json();
   if (!Array.isArray(catalog.itemsGroups)) throw new Error('iiko menu has no item groups');
-  const oldMenu = await fetch('data/menu.json').then((result) => result.json());
+  const [oldMenu, photoOverrides] = await Promise.all([
+    fetch('data/menu.json').then((result) => result.json()),
+    fetch('data/menu-photo-overrides.json').then((result) => result.json()),
+  ]);
   const detailByName = new Map(oldMenu.items.map((item) => [normalize(item.name), item]));
+  const photoByName = new Map((photoOverrides.items || []).map((item) => [normalize(item.name), item.image]));
   const modifierById = new Map((catalog.modifiers || []).map((item) => [item.id, item]));
   const items = catalog.itemsGroups.flatMap((group) => (group.items || []).map((item) => {
     const price = item.sizePrices?.find((size) => size.isDefault) || item.sizePrices?.[0];
@@ -349,6 +353,7 @@ async function loadMenu() {
     const details = detailByName.get(normalize(item.name)) || {};
     return {
       ...details,
+      image: photoByName.get(normalize(item.name)) || details.image || '',
       id: item.productId,
       name: item.name,
       price: Number(price.price),

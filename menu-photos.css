@@ -1,0 +1,9 @@
+.product-image-wrap {
+  background: #fff;
+}
+
+.product-image-wrap img {
+  object-fit: cover;
+  object-position: center;
+  background: #fff;
+}
