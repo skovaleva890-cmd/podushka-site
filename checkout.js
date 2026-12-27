@@ -8,7 +8,7 @@ const mealCategories = new Set([
 ]);
 const seasonalFood = new Set(['654274471653', '765233109533', '840630366563', '608884940513', '514254327443', '161958372323']);
 const supported = item => mealCategories.has(item.category) || seasonalFood.has(item.id);
-const mealOnly = rows => rows.length && rows.every(({product}) => supported(product));
+const mealOnly = rows => rows.length && rows.every(({product}) => supported(product) && product.available !== false);
 
 const venues = {
   pickup: ['Самовывоз', 'Забрать в «Подушке» · Депутатская, 74Б, 2 этаж'],
@@ -45,6 +45,7 @@ function dayLabel(date, today) {
 
 export function mealCheckout({view, rows, esc, money, icon, change}) {
   const allowed = mealOnly(rows);
+  const unavailable = rows.some(({product}) => product.available === false);
   const total = money(rows.reduce((sum, row) => sum + row.unitPrice * row.quantity, 0));
   const dish = ({product, modifiers, unitPrice, quantity, key}, review = false) => {
     const title = esc(product.name);
@@ -52,6 +53,7 @@ export function mealCheckout({view, rows, esc, money, icon, change}) {
     return `<li>
       <div class="meal-name">${title}${extras ? `<small>+ ${extras}</small>` : ''}
       <small>${quantity} × ${money(unitPrice)}</small>
+      ${product.available === false ? '<small class="unsupported">Блюдо отсутствует в продаже</small>' : ''}
       ${!supported(product) ? '<small class="unsupported">Недоступно для заявки</small>' : ''}</div>
       <strong>${money(unitPrice * quantity)}</strong>
       ${review ? '' : `<div class="meal-controls" data-line="${esc(key)}">
@@ -68,7 +70,7 @@ export function mealCheckout({view, rows, esc, money, icon, change}) {
       <div class="meal-top"><h2>Ваш выбор</h2><a href="#menu">В меню ${icon('next')}</a></div>
       <ul>${rows.map(row => dish(row)).join('')}</ul>${sum}
     </section>
-    ${!allowed ? '<p class="meal-card" role="status">В этой форме доступны только блюда и безалкогольные напитки из основных разделов меню. Уберите неподдерживаемые позиции, чтобы продолжить.</p>' : `
+    ${!allowed ? `<p class="meal-card" role="status">${unavailable ? 'В корзине есть блюдо, отсутствующее в продаже. Уберите его, чтобы продолжить.' : 'В этой форме доступны только блюда и безалкогольные напитки из основных разделов меню. Уберите неподдерживаемые позиции, чтобы продолжить.'}</p>` : `
     <form class="meal-card meal-form" id="order-form">
       <div class="meal-top"><h2>Оформление</h2></div>
       <fieldset><legend>Как вам удобно?</legend>

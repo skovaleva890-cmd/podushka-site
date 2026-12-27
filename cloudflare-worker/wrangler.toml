@@ -1,0 +1,7 @@
+name = "podushka-orders"
+main = "dist/worker.js"
+compatibility_date = "2026-12-24"
+
+[vars]
+ALLOWED_ORIGIN = "https://skovaleva890-cmd.github.io"
+SOURCE_KEY = "podushka-website"

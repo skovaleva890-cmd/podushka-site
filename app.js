@@ -1,4 +1,4 @@
-import { mealCheckout } from './checkout.js?v=meal2';
+import { mealCheckout } from './checkout.js?v=meal3';
 import { cafeHeader, cafeHours, map, showCafe } from './home.js?v=home-gallery-5';
 
 document.querySelector('.topbar').innerHTML = cafeHeader();
@@ -78,7 +78,7 @@ function updateModifierTotal(product) {
 }
 function openModifierDialog(productId) {
   const product = state.menu.items.find((item) => item.id === productId);
-  if (!product) return;
+  if (!product || !product.available) return;
   const groups = modifiersFor(product);
   const modifierRows = groups.map((group, index) => {
     const min = Number(group.restrictions?.minQuantity || 0);
@@ -136,15 +136,23 @@ const productCard = (product) => {
   const quantity = state.cart[product.id] || 0;
   const configurable = Boolean(product.modifierGroups?.some((group) => group.options?.length));
   const favorite = state.favorites.includes(product.id);
+  const purchaseControl = !product.available
+    ? '<button class="add unavailable" disabled aria-label="Блюдо отсутствует в продаже">Нет в наличии</button>'
+    : configurable
+      ? `<button class="add configure" data-configure="${esc(product.id)}">Выбрать добавки</button>`
+      : quantity
+        ? `<div class="counter"><button data-minus="${esc(product.id)}" aria-label="Уменьшить количество: ${esc(product.name)}">−</button><span>${quantity}</span><button data-add="${esc(product.id)}" aria-label="Увеличить количество: ${esc(product.name)}">+</button></div>`
+        : `<button class="add" data-add="${esc(product.id)}" aria-label="Добавить">+</button>`;
   return `<article class="product-card">
     <div class="product-image-wrap">
       ${product.image ? `<img src="${esc(product.image)}" alt="${esc(product.name)}" loading="lazy">` : `<div class="product-placeholder" aria-label="${esc(product.category)}">${esc(product.category)}</div>`}
       <button class="favorite ${favorite ? 'active' : ''}" data-favorite="${product.id}" aria-label="Избранное" aria-pressed="${favorite}">${icon('heart')}</button>
     </div>
     <h3 class="product-name">${esc(product.name)}</h3>
+    ${product.available ? '' : '<p class="product-unavailable" role="status">Блюдо отсутствует в продаже</p>'}
     ${productInfo(product)}
     <div class="product-foot ${configurable ? 'has-config' : ''}"><strong>${money(product.price)}</strong>
-      ${configurable ? `<button class="add configure" data-configure="${esc(product.id)}">Выбрать добавки</button>` : quantity ? `<div class="counter"><button data-minus="${esc(product.id)}" aria-label="Уменьшить количество: ${esc(product.name)}">−</button><span>${quantity}</span><button data-add="${esc(product.id)}" aria-label="Увеличить количество: ${esc(product.name)}">+</button></div>` : `<button class="add" data-add="${esc(product.id)}" aria-label="Добавить">+</button>`}
+      ${purchaseControl}
     </div>
   </article>`;
 };
@@ -267,7 +275,11 @@ document.addEventListener('click', (event) => {
   const favorite = event.target.closest('[data-favorite]');
   const category = event.target.closest('[data-category]');
   if (configure) { openModifierDialog(configure.dataset.configure); return; }
-  if (add) state.cart[add.dataset.add] = Math.min(99, (state.cart[add.dataset.add] || 0) + 1);
+  if (add) {
+    const product = state.menu.items.find((item) => item.id === add.dataset.add);
+    if (!product?.available) return;
+    state.cart[add.dataset.add] = Math.min(99, (state.cart[add.dataset.add] || 0) + 1);
+  }
   if (minus) { state.cart[minus.dataset.minus] = Math.max(0, (state.cart[minus.dataset.minus] || 0) - 1); if (!state.cart[minus.dataset.minus]) delete state.cart[minus.dataset.minus]; }
   if (remove) delete state.cart[remove.dataset.remove];
   if (favorite) state.favorites = state.favorites.includes(favorite.dataset.favorite) ? state.favorites.filter((id) => id !== favorite.dataset.favorite) : [...state.favorites, favorite.dataset.favorite];
@@ -340,6 +352,7 @@ async function loadMenu() {
       id: item.productId,
       name: item.name,
       price: Number(price.price),
+      available: item.isAvailable !== false,
       category: categoryNames[group.name] || group.name,
       weight: price.weight ? `${price.weight} гр` : details.weight || '',
       modifierGroups: (item.modifierGroups || []).filter((modifierGroup) => !modifierGroup.isHidden).map((modifierGroup) => ({
@@ -373,6 +386,20 @@ loadMenu().then((menu) => {
   state.favorites = state.favorites.filter((id) => available.has(id));
   save();
   render();
+  window.setInterval(async () => {
+    if (document.visibilityState !== 'visible') return;
+    try {
+      const current = await fetch(catalogUrl, { headers: { accept: 'application/json' } });
+      if (!current.ok) return;
+      const latest = await current.json();
+      const availability = new Map((latest.itemsGroups || []).flatMap((group) => (group.items || []).map((item) => [item.productId, item.isAvailable !== false])));
+      state.menu.items = state.menu.items.map((item) => availability.has(item.id) ? { ...item, available: availability.get(item.id) } : item);
+      const route = location.hash.slice(1);
+      if (['menu', 'cart', 'favorites'].includes(route)) render();
+    } catch (error) {
+      console.warn('Unable to refresh iiko availability', error);
+    }
+  }, 60000);
 }).catch((error) => {
   console.error('Unable to load current iiko menu', error);
   view.innerHTML = '<div class="empty"><h2>Не удалось загрузить меню</h2><p>Меню iiko временно недоступно. Попробуйте обновить страницу или позвоните в кафе.</p></div>';
