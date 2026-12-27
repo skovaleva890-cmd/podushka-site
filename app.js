@@ -41,7 +41,7 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
 const money = (value) => `${Number(value).toLocaleString('ru-RU')} ₽`;
-const normalize = (value) => String(value || '').toLocaleLowerCase('ru').replaceAll('ё', 'е');
+const normalize = (value) => String(value || '').normalize('NFKC').toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/\s+/g, ' ').trim();
 const save = () => {
   localStorage.setItem('podushka-standalone-cart', JSON.stringify(state.cart));
   localStorage.setItem('podushka-standalone-favorites', JSON.stringify(state.favorites));
