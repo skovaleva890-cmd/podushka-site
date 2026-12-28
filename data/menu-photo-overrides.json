@@ -1,10 +1,6 @@
 {
   "items": [
     {
-      "name": "Шакшука с моцареллой и питой",
-      "image": "assets/menu/613459945381-photo.png"
-    },
-    {
       "name": "Оливье с цыплёнком и маринованными креветками",
       "image": "assets/menu/914903536211-photo.jpg"
     },
@@ -181,46 +177,6 @@
       "image": "assets/menu/387640435613-photo.jpg"
     },
     {
-      "name": "Белковый омлет с овощами и куриной грудкой",
-      "image": "assets/menu/496462539873-photo.jpg"
-    },
-    {
-      "name": "Датский завтрак с пастрами из индейки",
-      "image": "assets/menu/478463111103-photo.jpg"
-    },
-    {
-      "name": "Овсяная каша с говядиной и демиглясом",
-      "image": "assets/menu/140887207183-photo.jpg"
-    },
-    {
-      "name": "Хумус с яйцом, печеным перцем и ореховым соусом",
-      "image": "assets/menu/450111887263-photo.jpg"
-    },
-    {
-      "name": "Зеленая гречка с грибным конфитюром и пармезаном",
-      "image": "assets/menu/774672625713-photo.png"
-    },
-    {
-      "name": "Сэндвич с тунцом и томатами",
-      "image": "assets/menu/603802781523-photo.jpg"
-    },
-    {
-      "name": "Блины фаршированные говядиной и грибами",
-      "image": "assets/menu/571390703173-photo.jpg"
-    },
-    {
-      "name": "Вареники с картофелем и хрустящим беконом",
-      "image": "assets/menu/243222135793-photo.jpg"
-    },
-    {
-      "name": "Французский тост с бананом и карамелью",
-      "image": "assets/menu/498796329673-photo.jpg"
-    },
-    {
-      "name": "Вареники с творогом и ягодным вареньем",
-      "image": "assets/menu/849571189113-photo.jpg"
-    },
-    {
       "name": "Салат с кальмаром, томатами и каперсами",
       "productId": "7d337245-cb20-4311-8e25-22e84c3ab684",
       "image": "assets/menu/648267157022-photo.jpg"
@@ -228,6 +184,126 @@
     {
       "name": "Боул с зеленой гречкой и курицей",
       "image": "assets/menu/553475674942-photo.jpg"
+    },
+    {
+      "name": "Шакшука с моцареллой и питой",
+      "productId": "255ec7e2-1858-4a42-89c8-8f05598b1c95",
+      "image": "assets/menu/02105-breakfast.jpg"
+    },
+    {
+      "name": "Большой завтрак с форелью",
+      "productId": "0c8e4274-d9ce-49ae-8e70-9dd12dc3261d",
+      "image": "assets/menu/05654-breakfast.jpg"
+    },
+    {
+      "name": "Большой завтрак со смеш котлетой",
+      "productId": "898c2331-da7e-4c47-97ef-2222609f08e8",
+      "image": "assets/menu/05604-breakfast.jpg"
+    },
+    {
+      "name": "Оладьи из кабачка с малосольной форелью",
+      "productId": "bf343675-fabc-424a-ba2a-f25620a897dd",
+      "image": "assets/menu/05638-breakfast.jpg"
+    },
+    {
+      "name": "Творожная запеканка с имбирной вишней и кокосовым кремом",
+      "productId": "37df0c0a-dd43-4065-ad72-d9e5e188a370",
+      "image": "assets/menu/04504-breakfast.jpg"
+    },
+    {
+      "name": "Сырники с клубничным муссом и кокосовым соусом",
+      "productId": "89c391ed-35ab-4ac2-801c-e2289f0ce98f",
+      "image": "assets/menu/04505-breakfast.jpg"
+    },
+    {
+      "name": "Сырники обезжиренные с греческим йогуртом и брусничным соусом ",
+      "productId": "d5d2489c-726a-41e6-bdce-dbf51377bd0a",
+      "image": "assets/menu/05652-breakfast.jpg"
+    },
+    {
+      "name": "Каша овсяная с тунцом и томатами",
+      "productId": "58d800c1-e687-4c74-a852-b35bb0be456f",
+      "image": "assets/menu/05637-breakfast.jpg"
+    },
+    {
+      "name": "Рисовая каша с бананом, кокосовыми чипсами и кремом манго-маракуйя",
+      "productId": "ea037cbd-489e-4811-92c8-b48fc9290274",
+      "image": "assets/menu/05641-breakfast.jpg"
+    },
+    {
+      "name": "Гречневая каша с яйцом пашот и авокадо",
+      "productId": "68827d33-1826-4f92-a0c9-00f2a3420f5f",
+      "image": "assets/menu/03720-breakfast.jpg"
+    },
+    {
+      "name": "Белковый омлет с овощами и куриной грудкой",
+      "productId": "f65c02cb-a5dd-44c9-9685-60623df4427b",
+      "image": "assets/menu/06475-breakfast.jpg"
+    },
+    {
+      "name": "Датский завтрак",
+      "productId": "8b229282-2c93-46f3-aa2f-2f69f503ab71",
+      "image": "assets/menu/06459-breakfast.jpg"
+    },
+    {
+      "name": "Овсянка с говядиной и демиглясом",
+      "productId": "f00b0cf3-5073-4a45-9355-d0c8067db163",
+      "image": "assets/menu/06462-breakfast.jpg"
+    },
+    {
+      "name": "Хумус с ореховым соусом и яйцом",
+      "productId": "18365ce6-d192-4898-9c61-3ba0b511e2dc",
+      "image": "assets/menu/06472-breakfast.jpg"
+    },
+    {
+      "name": "Зеленая гречка с грибным конфитюром и пармезаном",
+      "productId": "76c4a27a-3ba9-42ba-9d47-8cbff252f385",
+      "image": "assets/menu/05636-breakfast.png"
+    },
+    {
+      "name": "Сэндвич с тунцом и картофелем фри",
+      "productId": "21de5df7-639a-4599-816b-5552952e69e6",
+      "image": "assets/menu/06466-breakfast.jpg"
+    },
+    {
+      "name": "Блины фаршированные говядиной и грибами",
+      "productId": "d4ea83c0-7da9-4a43-9438-4675e93b8a4d",
+      "image": "assets/menu/06470-breakfast.jpg"
+    },
+    {
+      "name": "Вареники с картофелем и хрустящим беконом",
+      "productId": "c63de642-e26c-47d8-a7e0-a3218d850b64",
+      "image": "assets/menu/06453-breakfast.jpg"
+    },
+    {
+      "name": "Френч тост с бананом и солёной карамелью",
+      "productId": "437821e7-fc99-442f-9ecd-fabe51aa0606",
+      "image": "assets/menu/06478-breakfast.jpg"
+    },
+    {
+      "name": "Вареники с творогом и ягодным вареньем",
+      "productId": "22c35eb0-daea-4d01-8bd6-9e9cf03f074b",
+      "image": "assets/menu/06457-breakfast.jpg"
+    },
+    {
+      "name": "Панкейки с шоколадом, орехами и вишней",
+      "productId": "fd3cab02-2485-4763-9308-080451c43e6b",
+      "image": "assets/menu/02430-breakfast.jpg"
+    },
+    {
+      "name": "Панкейки с тыквенной карамелью и апельсином",
+      "productId": "30229cee-fb36-4e3e-acb4-cc8383c186a7",
+      "image": "assets/menu/05296-breakfast.jpg"
+    },
+    {
+      "name": "Драник с лососем и сметанным кремом",
+      "productId": "2ed1b53d-3905-4f64-a59e-6a1327302176",
+      "image": "assets/menu/05030-breakfast.jpg"
+    },
+    {
+      "name": "Клаб сендвич с курицей и беконом",
+      "productId": "339882d2-cea8-48d6-8542-6c957b2b9912",
+      "image": "assets/menu/04506-breakfast.jpg"
     }
   ]
 }
