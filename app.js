@@ -7,7 +7,7 @@ const view = document.querySelector('#view');
 const cartCount = document.querySelector('#cart-count');
 const state = {
   menu: { categories: [], items: [] },
-  category: 'Все',
+  category: '',
   query: '',
   cart: JSON.parse(localStorage.getItem('podushka-standalone-cart') || '{}'),
   favorites: JSON.parse(localStorage.getItem('podushka-standalone-favorites') || '[]'),
@@ -158,7 +158,7 @@ const productCard = (product) => {
 };
 const filtered = () => state.menu.items.filter((item) => {
   if (item.hiddenFromMenu) return false;
-  const inCategory = state.category === 'Все' || item.category === state.category;
+  const inCategory = Boolean(state.query.trim()) || item.category === state.category;
   const words = normalize(state.query).split(/\s+/).filter(Boolean);
   const searchable = normalize([item.name, item.category, item.composition, item.allergens].filter(Boolean).join(' '));
   return inCategory && words.every((word) => searchable.includes(word));
@@ -180,15 +180,15 @@ function renderMenu() {
   view.innerHTML = `${pageTitle('Меню', { location: true })}
     <div class="menu-tools">
     <div class="search">${icon('search')}<input id="search" type="search" aria-label="Поиск блюд" placeholder="Поиск блюд" value="${esc(state.query)}"><button id="clear" aria-label="Очистить поиск" ${state.query ? '' : 'hidden'}>×</button></div>
-    <div class="chips"><button data-category="Все" class="${state.category === 'Все' ? 'active' : ''}">Всё меню</button>${state.menu.categories.map((cat) => `<button data-category="${esc(cat)}" class="${state.category === cat ? 'active' : ''}">${esc(cat)}</button>`).join('')}</div>
+    <div class="chips">${state.menu.categories.map((cat) => `<button data-category="${esc(cat)}" class="${state.category === cat ? 'active' : ''}">${esc(cat)}</button>`).join('')}</div>
     </div>
     <h2 class="results-title">${state.query ? 'Результаты поиска' : esc(state.category)} <em>${items.length}</em></h2>
     <div class="products">${items.length ? items.map(productCard).join('') : '<div class="empty"><h2>Ничего не нашлось</h2><p>Попробуйте другое название блюда.</p></div>'}</div>`;
   const chips = document.querySelector('.chips');
   if (chips) chips.scrollLeft = chipsScrollLeft;
   const search = document.querySelector('#search');
-  search?.addEventListener('input', (event) => { state.query = event.target.value; renderMenu(); search.focus(); search.setSelectionRange(state.query.length, state.query.length); });
-  document.querySelector('#clear')?.addEventListener('click', () => { state.query = ''; renderMenu(); });
+  search?.addEventListener('input', (event) => { state.query = event.target.value; state.category = state.query.trim() ? '' : state.menu.categories[0] || ''; renderMenu(); const nextSearch = document.querySelector('#search'); nextSearch?.focus(); nextSearch?.setSelectionRange(state.query.length, state.query.length); });
+  document.querySelector('#clear')?.addEventListener('click', () => { state.query = ''; state.category = state.menu.categories[0] || ''; renderMenu(); });
 }
 function renderCart() {
   const rows = cartItems();
@@ -283,7 +283,7 @@ document.addEventListener('click', (event) => {
   if (minus) { state.cart[minus.dataset.minus] = Math.max(0, (state.cart[minus.dataset.minus] || 0) - 1); if (!state.cart[minus.dataset.minus]) delete state.cart[minus.dataset.minus]; }
   if (remove) delete state.cart[remove.dataset.remove];
   if (favorite) state.favorites = state.favorites.includes(favorite.dataset.favorite) ? state.favorites.filter((id) => id !== favorite.dataset.favorite) : [...state.favorites, favorite.dataset.favorite];
-  if (category) state.category = category.dataset.category;
+  if (category) { state.category = category.dataset.category; state.query = ''; }
   if (add || minus || remove || favorite) { save(); if (location.hash === '#cart') renderCart(); else if (location.hash === '#menu') renderMenu(); else render(); }
   if (category) {
     renderMenu();
@@ -380,6 +380,7 @@ async function loadMenu() {
 }
 loadMenu().then((menu) => {
   state.menu = menu;
+  state.category = menu.categories[0] || '';
   const available = new Set(menu.items.map((item) => item.id));
   state.cart = Object.fromEntries(Object.entries(state.cart).filter(([key]) => {
     if (!key.startsWith('cfg:')) return available.has(key);
