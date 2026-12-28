@@ -351,6 +351,7 @@ async function loadMenu() {
   const items = catalog.itemsGroups.flatMap((group) => (group.items || []).map((item) => {
     const price = item.sizePrices?.find((size) => size.isDefault) || item.sizePrices?.[0];
     if (!item.productId || !Number.isFinite(Number(price?.price))) return null;
+    const nutrients = price.nutritions || {};
     return {
       ...item,
       image: photoByProductId.get(item.productId) || photoByName.get(normalize(item.name)) || '',
@@ -360,6 +361,13 @@ async function loadMenu() {
       available: item.isAvailable !== false,
       category: categoryNames[String(group.name || '').trim()] || String(group.name || '').trim(),
       weight: price.weight ? `${price.weight} гр` : item.weight ? `${item.weight} гр` : '',
+      nutrition: {
+        protein: nutrients.proteins,
+        fat: nutrients.fats,
+        carbs: nutrients.carbs,
+        kcal: nutrients.energy,
+      },
+      nutritionBasis: price.nutritions ? (price.measureUnitType === 'MILLILITER' ? 'на 100 мл' : 'на 100 г') : '',
       modifierGroups: (item.modifierGroups || []).filter((modifierGroup) => !modifierGroup.isHidden).map((modifierGroup) => ({
         id: modifierGroup.id || '',
         name: modifierGroup.name || 'Добавки',
